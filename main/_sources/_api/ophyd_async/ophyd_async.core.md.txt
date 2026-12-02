@@ -27,8 +27,36 @@
   - ```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceFiller
     :summary:
     ```
+* - {py:obj}`DeviceAnnotation <ophyd_async.core._device_filler.DeviceAnnotation>`
+  - ```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceAnnotation
+    :summary:
+    ```
+* - {py:obj}`DeviceMap <ophyd_async.core._device.DeviceMap>`
+  - ```{autodoc2-docstring} ophyd_async.core._device.DeviceMap
+    :summary:
+    ```
 * - {py:obj}`DeviceVector <ophyd_async.core._device.DeviceVector>`
   - ```{autodoc2-docstring} ophyd_async.core._device.DeviceVector
+    :summary:
+    ```
+* - {py:obj}`DeviceProcessor <ophyd_async.core._device.DeviceProcessor>`
+  - ```{autodoc2-docstring} ophyd_async.core._device.DeviceProcessor
+    :summary:
+    ```
+* - {py:obj}`MovableLogic <ophyd_async.core._movable.MovableLogic>`
+  - ```{autodoc2-docstring} ophyd_async.core._movable.MovableLogic
+    :summary:
+    ```
+* - {py:obj}`Logic <ophyd_async.core._standard_base.Logic>`
+  - ```{autodoc2-docstring} ophyd_async.core._standard_base.Logic
+    :summary:
+    ```
+* - {py:obj}`StandardMovable <ophyd_async.core._movable.StandardMovable>`
+  - ```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable
+    :summary:
+    ```
+* - {py:obj}`InstantMovableMock <ophyd_async.core._movable.InstantMovableMock>`
+  - ```{autodoc2-docstring} ophyd_async.core._movable.InstantMovableMock
     :summary:
     ```
 * - {py:obj}`AsyncReadable <ophyd_async.core._protocol.AsyncReadable>`
@@ -37,6 +65,18 @@
     ```
 * - {py:obj}`AsyncConfigurable <ophyd_async.core._protocol.AsyncConfigurable>`
   - ```{autodoc2-docstring} ophyd_async.core._protocol.AsyncConfigurable
+    :summary:
+    ```
+* - {py:obj}`AsyncLocatable <ophyd_async.core._protocol.AsyncLocatable>`
+  - ```{autodoc2-docstring} ophyd_async.core._protocol.AsyncLocatable
+    :summary:
+    ```
+* - {py:obj}`AsyncMovable <ophyd_async.core._protocol.AsyncMovable>`
+  - ```{autodoc2-docstring} ophyd_async.core._protocol.AsyncMovable
+    :summary:
+    ```
+* - {py:obj}`AsyncPausable <ophyd_async.core._protocol.AsyncPausable>`
+  - ```{autodoc2-docstring} ophyd_async.core._protocol.AsyncPausable
     :summary:
     ```
 * - {py:obj}`AsyncStageable <ophyd_async.core._protocol.AsyncStageable>`
@@ -83,10 +123,6 @@
   - ```{autodoc2-docstring} ophyd_async.core._signal_backend.SignalBackend
     :summary:
     ```
-* - {py:obj}`SignalConnector <ophyd_async.core._signal.SignalConnector>`
-  - ```{autodoc2-docstring} ophyd_async.core._signal.SignalConnector
-    :summary:
-    ```
 * - {py:obj}`StrictEnum <ophyd_async.core._utils.StrictEnum>`
   - ```{autodoc2-docstring} ophyd_async.core._utils.StrictEnum
     :summary:
@@ -99,8 +135,8 @@
   - ```{autodoc2-docstring} ophyd_async.core._utils.SupersetEnum
     :summary:
     ```
-* - {py:obj}`Table <ophyd_async.core._table.Table>`
-  - ```{autodoc2-docstring} ophyd_async.core._table.Table
+* - {py:obj}`Table <ophyd_async.core._datatypes.Table>`
+  - ```{autodoc2-docstring} ophyd_async.core._datatypes.Table
     :summary:
     ```
 * - {py:obj}`SignalMetadata <ophyd_async.core._signal_backend.SignalMetadata>`
@@ -119,6 +155,14 @@
   - ```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend
     :summary:
     ```
+* - {py:obj}`MockPutHandle <ophyd_async.core._mock_signal_utils.MockPutHandle>`
+  - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.MockPutHandle
+    :summary:
+    ```
+* - {py:obj}`SignalDict <ophyd_async.core._signal.SignalDict>`
+  - ```{autodoc2-docstring} ophyd_async.core._signal.SignalDict
+    :summary:
+    ```
 * - {py:obj}`StandardReadable <ophyd_async.core._readable.StandardReadable>`
   - ```{autodoc2-docstring} ophyd_async.core._readable.StandardReadable
     :summary:
@@ -127,84 +171,100 @@
   - ```{autodoc2-docstring} ophyd_async.core._readable.StandardReadableFormat
     :summary:
     ```
-* - {py:obj}`StandardDetector <ophyd_async.core._detector.StandardDetector>`
-  - ```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector
+* - {py:obj}`DetectorTrigger <ophyd_async.core._detector.DetectorTrigger>`
+  - ```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger
     :summary:
     ```
 * - {py:obj}`TriggerInfo <ophyd_async.core._detector.TriggerInfo>`
   - ```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo
     :summary:
     ```
-* - {py:obj}`DetectorTrigger <ophyd_async.core._detector.DetectorTrigger>`
-  - ```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger
+* - {py:obj}`DetectorTriggerLogic <ophyd_async.core._detector.DetectorTriggerLogic>`
+  - ```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic
     :summary:
     ```
-* - {py:obj}`DetectorController <ophyd_async.core._detector.DetectorController>`
-  - ```{autodoc2-docstring} ophyd_async.core._detector.DetectorController
+* - {py:obj}`DetectorAcquireLogic <ophyd_async.core._detector.DetectorAcquireLogic>`
+  - ```{autodoc2-docstring} ophyd_async.core._detector.DetectorAcquireLogic
     :summary:
     ```
-* - {py:obj}`DetectorWriter <ophyd_async.core._detector.DetectorWriter>`
-  - ```{autodoc2-docstring} ophyd_async.core._detector.DetectorWriter
+* - {py:obj}`DetectorDataLogic <ophyd_async.core._detector.DetectorDataLogic>`
+  - ```{autodoc2-docstring} ophyd_async.core._detector.DetectorDataLogic
     :summary:
     ```
-* - {py:obj}`PathInfo <ophyd_async.core._providers.PathInfo>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.PathInfo
+* - {py:obj}`StandardDetector <ophyd_async.core._detector.StandardDetector>`
+  - ```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector
     :summary:
     ```
-* - {py:obj}`PathProvider <ophyd_async.core._providers.PathProvider>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.PathProvider
+* - {py:obj}`PathInfo <ophyd_async.core._path_providers.PathInfo>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.PathInfo
     :summary:
     ```
-* - {py:obj}`StaticPathProvider <ophyd_async.core._providers.StaticPathProvider>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.StaticPathProvider
+* - {py:obj}`PathProvider <ophyd_async.core._path_providers.PathProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.PathProvider
     :summary:
     ```
-* - {py:obj}`AutoIncrementingPathProvider <ophyd_async.core._providers.AutoIncrementingPathProvider>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.AutoIncrementingPathProvider
+* - {py:obj}`StaticPathProvider <ophyd_async.core._path_providers.StaticPathProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.StaticPathProvider
     :summary:
     ```
-* - {py:obj}`YMDPathProvider <ophyd_async.core._providers.YMDPathProvider>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.YMDPathProvider
+* - {py:obj}`AutoIncrementingPathProvider <ophyd_async.core._path_providers.AutoIncrementingPathProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.AutoIncrementingPathProvider
     :summary:
     ```
-* - {py:obj}`FilenameProvider <ophyd_async.core._providers.FilenameProvider>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.FilenameProvider
+* - {py:obj}`YMDPathProvider <ophyd_async.core._path_providers.YMDPathProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.YMDPathProvider
     :summary:
     ```
-* - {py:obj}`StaticFilenameProvider <ophyd_async.core._providers.StaticFilenameProvider>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.StaticFilenameProvider
+* - {py:obj}`FilenameProvider <ophyd_async.core._path_providers.FilenameProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.FilenameProvider
     :summary:
     ```
-* - {py:obj}`AutoIncrementFilenameProvider <ophyd_async.core._providers.AutoIncrementFilenameProvider>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.AutoIncrementFilenameProvider
+* - {py:obj}`StaticFilenameProvider <ophyd_async.core._path_providers.StaticFilenameProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.StaticFilenameProvider
     :summary:
     ```
-* - {py:obj}`UUIDFilenameProvider <ophyd_async.core._providers.UUIDFilenameProvider>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.UUIDFilenameProvider
+* - {py:obj}`AutoIncrementFilenameProvider <ophyd_async.core._path_providers.AutoIncrementFilenameProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.AutoIncrementFilenameProvider
     :summary:
     ```
-* - {py:obj}`DatasetDescriber <ophyd_async.core._providers.DatasetDescriber>`
-  - ```{autodoc2-docstring} ophyd_async.core._providers.DatasetDescriber
+* - {py:obj}`AutoMaxIncrementingPathProvider <ophyd_async.core._path_providers.AutoMaxIncrementingPathProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.AutoMaxIncrementingPathProvider
     :summary:
     ```
-* - {py:obj}`HDFDatasetDescription <ophyd_async.core._hdf_dataset.HDFDatasetDescription>`
-  - ```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDatasetDescription
+* - {py:obj}`UUIDFilenameProvider <ophyd_async.core._path_providers.UUIDFilenameProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._path_providers.UUIDFilenameProvider
     :summary:
     ```
-* - {py:obj}`HDFDocumentComposer <ophyd_async.core._hdf_dataset.HDFDocumentComposer>`
-  - ```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDocumentComposer
+* - {py:obj}`ReadableDataProvider <ophyd_async.core._data_providers.ReadableDataProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._data_providers.ReadableDataProvider
     :summary:
     ```
-* - {py:obj}`StandardFlyer <ophyd_async.core._flyer.StandardFlyer>`
-  - ```{autodoc2-docstring} ophyd_async.core._flyer.StandardFlyer
+* - {py:obj}`StreamableDataProvider <ophyd_async.core._data_providers.StreamableDataProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._data_providers.StreamableDataProvider
     :summary:
     ```
-* - {py:obj}`FlyMotorInfo <ophyd_async.core._flyer.FlyMotorInfo>`
-  - ```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo
+* - {py:obj}`SignalDataProvider <ophyd_async.core._data_providers.SignalDataProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._data_providers.SignalDataProvider
     :summary:
     ```
-* - {py:obj}`FlyerController <ophyd_async.core._flyer.FlyerController>`
-  - ```{autodoc2-docstring} ophyd_async.core._flyer.FlyerController
+* - {py:obj}`StreamResourceInfo <ophyd_async.core._data_providers.StreamResourceInfo>`
+  - ```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceInfo
+    :summary:
+    ```
+* - {py:obj}`StreamResourceDataProvider <ophyd_async.core._data_providers.StreamResourceDataProvider>`
+  - ```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceDataProvider
+    :summary:
+    ```
+* - {py:obj}`StandardFlyable <ophyd_async.core._flyable.StandardFlyable>`
+  - ```{autodoc2-docstring} ophyd_async.core._flyable.StandardFlyable
+    :summary:
+    ```
+* - {py:obj}`FlyMotorInfo <ophyd_async.core._flyable.FlyMotorInfo>`
+  - ```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo
+    :summary:
+    ```
+* - {py:obj}`FlyableLogic <ophyd_async.core._flyable.FlyableLogic>`
+  - ```{autodoc2-docstring} ophyd_async.core._flyable.FlyableLogic
     :summary:
     ```
 * - {py:obj}`Settings <ophyd_async.core._settings.Settings>`
@@ -259,6 +319,22 @@
   - ```{autodoc2-docstring} ophyd_async.core._enums.YesNo
     :summary:
     ```
+* - {py:obj}`Command <ophyd_async.core._command.Command>`
+  - ```{autodoc2-docstring} ophyd_async.core._command.Command
+    :summary:
+    ```
+* - {py:obj}`CommandBackend <ophyd_async.core._command.CommandBackend>`
+  - ```{autodoc2-docstring} ophyd_async.core._command.CommandBackend
+    :summary:
+    ```
+* - {py:obj}`SoftCommandBackend <ophyd_async.core._command.SoftCommandBackend>`
+  - ```{autodoc2-docstring} ophyd_async.core._command.SoftCommandBackend
+    :summary:
+    ```
+* - {py:obj}`TriggerableCommand <ophyd_async.core._command.TriggerableCommand>`
+  - ```{autodoc2-docstring} ophyd_async.core._command.TriggerableCommand
+    :summary:
+    ```
 ````
 
 ### Functions
@@ -271,8 +347,20 @@
   - ```{autodoc2-docstring} ophyd_async.core._device.init_devices
     :summary:
     ```
+* - {py:obj}`print_connection_status <ophyd_async.core._device.print_connection_status>`
+  - ```{autodoc2-docstring} ophyd_async.core._device.print_connection_status
+    :summary:
+    ```
+* - {py:obj}`watch_readback <ophyd_async.core._movable.watch_readback>`
+  - ```{autodoc2-docstring} ophyd_async.core._movable.watch_readback
+    :summary:
+    ```
 * - {py:obj}`completed_status <ophyd_async.core._status.completed_status>`
   - ```{autodoc2-docstring} ophyd_async.core._status.completed_status
+    :summary:
+    ```
+* - {py:obj}`forward_watcher_updates <ophyd_async.core._status.forward_watcher_updates>`
+  - ```{autodoc2-docstring} ophyd_async.core._status.forward_watcher_updates
     :summary:
     ```
 * - {py:obj}`soft_signal_r_and_setter <ophyd_async.core._signal.soft_signal_r_and_setter>`
@@ -291,6 +379,10 @@
   - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.get_mock
     :summary:
     ```
+* - {py:obj}`set_mock_attr <ophyd_async.core._mock_signal_utils.set_mock_attr>`
+  - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_attr
+    :summary:
+    ```
 * - {py:obj}`set_mock_value <ophyd_async.core._mock_signal_utils.set_mock_value>`
   - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_value
     :summary:
@@ -303,8 +395,16 @@
   - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.get_mock_put
     :summary:
     ```
+* - {py:obj}`get_mock_execute <ophyd_async.core._mock_signal_utils.get_mock_execute>`
+  - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.get_mock_execute
+    :summary:
+    ```
 * - {py:obj}`callback_on_mock_put <ophyd_async.core._mock_signal_utils.callback_on_mock_put>`
   - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.callback_on_mock_put
+    :summary:
+    ```
+* - {py:obj}`callback_on_mock_execute <ophyd_async.core._mock_signal_utils.callback_on_mock_execute>`
+  - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.callback_on_mock_execute
     :summary:
     ```
 * - {py:obj}`mock_puts_blocked <ophyd_async.core._mock_signal_utils.mock_puts_blocked>`
@@ -313,6 +413,18 @@
     ```
 * - {py:obj}`set_mock_put_proceeds <ophyd_async.core._mock_signal_utils.set_mock_put_proceeds>`
   - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_put_proceeds
+    :summary:
+    ```
+* - {py:obj}`set_callback_filter <ophyd_async.core._mock_signal_utils.set_callback_filter>`
+  - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_callback_filter
+    :summary:
+    ```
+* - {py:obj}`set_mock_units <ophyd_async.core._mock_signal_utils.set_mock_units>`
+  - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_units
+    :summary:
+    ```
+* - {py:obj}`set_mock_precision <ophyd_async.core._mock_signal_utils.set_mock_precision>`
+  - ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_precision
     :summary:
     ```
 * - {py:obj}`observe_value <ophyd_async.core._signal.observe_value>`
@@ -355,6 +467,10 @@
   - ```{autodoc2-docstring} ophyd_async.core._log.config_ophyd_async_logging
     :summary:
     ```
+* - {py:obj}`cancel_and_wait <ophyd_async.core._utils.cancel_and_wait>`
+  - ```{autodoc2-docstring} ophyd_async.core._utils.cancel_and_wait
+    :summary:
+    ```
 * - {py:obj}`error_if_none <ophyd_async.core._utils.error_if_none>`
   - ```{autodoc2-docstring} ophyd_async.core._utils.error_if_none
     :summary:
@@ -363,12 +479,20 @@
   - ```{autodoc2-docstring} ophyd_async.core._utils.gather_dict
     :summary:
     ```
+* - {py:obj}`get_unaliased_origin <ophyd_async.core._utils.get_unaliased_origin>`
+  - ```{autodoc2-docstring} ophyd_async.core._utils.get_unaliased_origin
+    :summary:
+    ```
 * - {py:obj}`get_dtype <ophyd_async.core._utils.get_dtype>`
   - ```{autodoc2-docstring} ophyd_async.core._utils.get_dtype
     :summary:
     ```
 * - {py:obj}`get_enum_cls <ophyd_async.core._utils.get_enum_cls>`
   - ```{autodoc2-docstring} ophyd_async.core._utils.get_enum_cls
+    :summary:
+    ```
+* - {py:obj}`get_ndim <ophyd_async.core._utils.get_ndim>`
+  - ```{autodoc2-docstring} ophyd_async.core._utils.get_ndim
     :summary:
     ```
 * - {py:obj}`get_unique <ophyd_async.core._utils.get_unique>`
@@ -387,6 +511,18 @@
   - ```{autodoc2-docstring} ophyd_async.core._utils.wait_for_connection
     :summary:
     ```
+* - {py:obj}`abstract_cached_property <ophyd_async.core._utils.abstract_cached_property>`
+  - ```{autodoc2-docstring} ophyd_async.core._utils.abstract_cached_property
+    :summary:
+    ```
+* - {py:obj}`non_zero <ophyd_async.core._utils.non_zero>`
+  - ```{autodoc2-docstring} ophyd_async.core._utils.non_zero
+    :summary:
+    ```
+* - {py:obj}`simulate_move <ophyd_async.core._utils.simulate_move>`
+  - ```{autodoc2-docstring} ophyd_async.core._utils.simulate_move
+    :summary:
+    ```
 * - {py:obj}`derived_signal_r <ophyd_async.core._derived_signal.derived_signal_r>`
   - ```{autodoc2-docstring} ophyd_async.core._derived_signal.derived_signal_r
     :summary:
@@ -399,6 +535,10 @@
   - ```{autodoc2-docstring} ophyd_async.core._derived_signal.derived_signal_w
     :summary:
     ```
+* - {py:obj}`soft_command <ophyd_async.core._command.soft_command>`
+  - ```{autodoc2-docstring} ophyd_async.core._command.soft_command
+    :summary:
+    ```
 ````
 
 ### Data
@@ -407,6 +547,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`TimeoutCalculator <ophyd_async.core._movable.TimeoutCalculator>`
+  - ```{autodoc2-docstring} ophyd_async.core._movable.TimeoutCalculator
+    :summary:
+    ```
 * - {py:obj}`SignalDatatype <ophyd_async.core._signal_backend.SignalDatatype>`
   - ```{autodoc2-docstring} ophyd_async.core._signal_backend.SignalDatatype
     :summary:
@@ -415,12 +559,12 @@
   - ```{autodoc2-docstring} ophyd_async.core._signal_backend.SignalDatatypeT
     :summary:
     ```
-* - {py:obj}`DTypeScalar_co <ophyd_async.core._signal_backend.DTypeScalar_co>`
-  - ```{autodoc2-docstring} ophyd_async.core._signal_backend.DTypeScalar_co
+* - {py:obj}`DTypeScalar_co <ophyd_async.core._datatypes.DTypeScalar_co>`
+  - ```{autodoc2-docstring} ophyd_async.core._datatypes.DTypeScalar_co
     :summary:
     ```
-* - {py:obj}`Array1D <ophyd_async.core._signal_backend.Array1D>`
-  - ```{autodoc2-docstring} ophyd_async.core._signal_backend.Array1D
+* - {py:obj}`Array1D <ophyd_async.core._datatypes.Array1D>`
+  - ```{autodoc2-docstring} ophyd_async.core._datatypes.Array1D
     :summary:
     ```
 * - {py:obj}`EnumTypes <ophyd_async.core._utils.EnumTypes>`
@@ -433,6 +577,14 @@
     ```
 * - {py:obj}`LazyMock <ophyd_async.core._device.LazyMock>`
   - ```{autodoc2-docstring} ophyd_async.core._device.LazyMock
+    :summary:
+    ```
+* - {py:obj}`KICKED_OFF <ophyd_async.core._flyable.KICKED_OFF>`
+  - ```{autodoc2-docstring} ophyd_async.core._flyable.KICKED_OFF
+    :summary:
+    ```
+* - {py:obj}`logger <ophyd_async.core._log.logger>`
+  - ```{autodoc2-docstring} ophyd_async.core._log.logger
     :summary:
     ```
 * - {py:obj}`CALCULATE_TIMEOUT <ophyd_async.core._utils.CALCULATE_TIMEOUT>`
@@ -459,8 +611,12 @@
   - ```{autodoc2-docstring} ophyd_async.core._readable.HintedSignal
     :summary:
     ```
-* - {py:obj}`TableSubclass <ophyd_async.core._table.TableSubclass>`
-  - ```{autodoc2-docstring} ophyd_async.core._table.TableSubclass
+* - {py:obj}`TableSubclass <ophyd_async.core._datatypes.TableSubclass>`
+  - ```{autodoc2-docstring} ophyd_async.core._datatypes.TableSubclass
+    :summary:
+    ```
+* - {py:obj}`NO_ARG_VOID_SIGNATURE <ophyd_async.core._command.NO_ARG_VOID_SIGNATURE>`
+  - ```{autodoc2-docstring} ophyd_async.core._command.NO_ARG_VOID_SIGNATURE
     :summary:
     ```
 ````
@@ -564,10 +720,10 @@ Bases: {py:obj}`bluesky.protocols.HasName`
 
 `````
 
-`````{py:class} DeviceFiller(device: ~ophyd_async.core._device.Device, signal_backend_factory: ~collections.abc.Callable[[type[~ophyd_async.core._signal_backend.SignalDatatype] | None], ~ophyd_async.core._device_filler.SignalBackendT], device_connector_factory: ~collections.abc.Callable[[], ~ophyd_async.core._device_filler.DeviceConnectorT])
+`````{py:class} DeviceFiller(device: ~ophyd_async.core._device.Device, signal_backend_factory: ~collections.abc.Callable[[type[~ophyd_async.core._signal_backend.SignalDatatype] | None], ~ophyd_async.core._device_filler.SignalBackendT], device_connector_factory: ~collections.abc.Callable[[], ~ophyd_async.core._device_filler.DeviceConnectorT], command_backend_factory: ~collections.abc.Callable[[~inspect.Signature | None], ~ophyd_async.core._device_filler.CommandBackendT])
 :canonical: ophyd_async.core._device_filler.DeviceFiller
 
-Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._device_filler.SignalBackendT`\, {py:obj}`ophyd_async.core._device_filler.DeviceConnectorT`\]
+Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._device_filler.SignalBackendT`\, {py:obj}`ophyd_async.core._device_filler.DeviceConnectorT`\, {py:obj}`ophyd_async.core._device_filler.CommandBackendT`\]
 
 ```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceFiller
 ```
@@ -596,10 +752,18 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._device_filler.Signal
 
 ````
 
-````{py:method} create_device_vector_entries_to_mock(num: int)
-:canonical: ophyd_async.core._device_filler.DeviceFiller.create_device_vector_entries_to_mock
+````{py:method} create_commands_from_annotations(filled=True) -> ~collections.abc.Iterator[tuple[~ophyd_async.core._device_filler.CommandBackendT, list[~typing.Any]]]
+:canonical: ophyd_async.core._device_filler.DeviceFiller.create_commands_from_annotations
 
-```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceFiller.create_device_vector_entries_to_mock
+```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceFiller.create_commands_from_annotations
+```
+
+````
+
+````{py:method} create_device_dict_entries_to_mock(entries: list[~typing.Any])
+:canonical: ophyd_async.core._device_filler.DeviceFiller.create_device_dict_entries_to_mock
+
+```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceFiller.create_device_dict_entries_to_mock
 ```
 
 ````
@@ -612,7 +776,7 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._device_filler.Signal
 
 ````
 
-````{py:method} fill_child_signal(name: str, signal_type: type[~ophyd_async.core._signal.Signal], vector_index: int | None = None) -> ~ophyd_async.core._device_filler.SignalBackendT
+````{py:method} fill_child_signal(name: str, signal_type: type[~ophyd_async.core._signal.Signal], map_key: int | str | None = None) -> ~ophyd_async.core._device_filler.SignalBackendT
 :canonical: ophyd_async.core._device_filler.DeviceFiller.fill_child_signal
 
 ```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceFiller.fill_child_signal
@@ -620,7 +784,7 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._device_filler.Signal
 
 ````
 
-````{py:method} fill_child_device(name: str, device_type: type[~ophyd_async.core._device.Device] = Device, vector_index: int | None = None) -> ~ophyd_async.core._device_filler.DeviceConnectorT
+````{py:method} fill_child_device(name: str, device_type: type[~ophyd_async.core._device.Device] = Device, map_key: int | str | None = None) -> ~ophyd_async.core._device_filler.DeviceConnectorT
 :canonical: ophyd_async.core._device_filler.DeviceFiller.fill_child_device
 
 ```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceFiller.fill_child_device
@@ -628,9 +792,45 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._device_filler.Signal
 
 ````
 
+````{py:method} fill_child_command(name: str, command_type: type[~ophyd_async.core._command.Command] = Command, map_key: str | int | None = None) -> ~ophyd_async.core._device_filler.CommandBackendT
+:canonical: ophyd_async.core._device_filler.DeviceFiller.fill_child_command
+
+```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceFiller.fill_child_command
+```
+
+````
+
 `````
 
-`````{py:class} DeviceVector(children: ~collections.abc.Mapping[int, ~ophyd_async.core._device.DeviceT], name: str = '')
+````{py:class} DeviceAnnotation
+:canonical: ophyd_async.core._device_filler.DeviceAnnotation
+
+Bases: {py:obj}`typing.Protocol`
+
+```{autodoc2-docstring} ophyd_async.core._device_filler.DeviceAnnotation
+```
+
+````
+
+`````{py:class} DeviceMap(children: ~collections.abc.Mapping[str, ~ophyd_async.core._device.DeviceT] | None = None, name: str = '', connector: ~ophyd_async.core._device.DeviceConnector | None = None)
+:canonical: ophyd_async.core._device.DeviceMap
+
+Bases: {py:obj}`collections.abc.MutableMapping`\[{py:obj}`str`\, {py:obj}`ophyd_async.core._device.DeviceT`\], {py:obj}`ophyd_async.core._device.Device`
+
+```{autodoc2-docstring} ophyd_async.core._device.DeviceMap
+```
+
+````{py:method} children() -> ~collections.abc.Iterator[tuple[str, ~ophyd_async.core._device.Device]]
+:canonical: ophyd_async.core._device.DeviceMap.children
+
+```{autodoc2-docstring} ophyd_async.core._device.DeviceMap.children
+```
+
+````
+
+`````
+
+`````{py:class} DeviceVector(children: ~collections.abc.Mapping[int, ~ophyd_async.core._device.DeviceT] | None = None, name: str = '', connector: ~ophyd_async.core._device.DeviceConnector | None = None)
 :canonical: ophyd_async.core._device.DeviceVector
 
 Bases: {py:obj}`collections.abc.MutableMapping`\[{py:obj}`int`\, {py:obj}`ophyd_async.core._device.DeviceT`\], {py:obj}`ophyd_async.core._device.Device`
@@ -648,10 +848,249 @@ Bases: {py:obj}`collections.abc.MutableMapping`\[{py:obj}`int`\, {py:obj}`ophyd_
 
 `````
 
-````{py:function} init_devices(set_name: bool = True, child_name_separator: str = '-', connect: bool = True, mock: bool = False, timeout: float = 10.0)
+````{py:class} DeviceProcessor(process_devices: ~collections.abc.Callable[[dict[str, ~ophyd_async.core._device.Device]], ~collections.abc.Awaitable[None]])
+:canonical: ophyd_async.core._device.DeviceProcessor
+
+```{autodoc2-docstring} ophyd_async.core._device.DeviceProcessor
+```
+
+````
+
+````{py:function} init_devices(set_name: bool = True, child_name_separator: str = '-', connect: bool = True, mock: bool = False, timeout: float = 10.0, on_connect_hook: ~collections.abc.Callable[[str, ~collections.abc.Awaitable[None]], ~collections.abc.Awaitable[None]] | None = None)
 :canonical: ophyd_async.core._device.init_devices
 
 ```{autodoc2-docstring} ophyd_async.core._device.init_devices
+```
+````
+
+````{py:function} print_connection_status(name: str, coro: ~collections.abc.Awaitable[None])
+:canonical: ophyd_async.core._device.print_connection_status
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._device.print_connection_status
+```
+````
+
+`````{py:class} MovableLogic
+:canonical: ophyd_async.core._movable.MovableLogic
+
+Bases: {py:obj}`ophyd_async.core._standard_base.Logic`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._signal_backend.SignalDatatypeT`\]
+
+```{autodoc2-docstring} ophyd_async.core._movable.MovableLogic
+```
+
+````{py:attribute} setpoint
+:canonical: ophyd_async.core._movable.MovableLogic.setpoint
+:type: ~ophyd_async.core._signal.SignalRW[~ophyd_async.core._signal_backend.SignalDatatypeT]
+:value: >
+   None
+
+```{autodoc2-docstring} ophyd_async.core._movable.MovableLogic.setpoint
+```
+
+````
+
+````{py:attribute} readback
+:canonical: ophyd_async.core._movable.MovableLogic.readback
+:type: ~ophyd_async.core._signal.SignalR[~ophyd_async.core._signal_backend.SignalDatatypeT]
+:value: >
+   None
+
+```{autodoc2-docstring} ophyd_async.core._movable.MovableLogic.readback
+```
+
+````
+
+````{py:method} check_move(new_position: ~ophyd_async.core._signal_backend.SignalDatatypeT) -> None
+:canonical: ophyd_async.core._movable.MovableLogic.check_move
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.MovableLogic.check_move
+```
+
+````
+
+````{py:method} calculate_timeout(old_position: ~ophyd_async.core._signal_backend.SignalDatatypeT, new_position: ~ophyd_async.core._signal_backend.SignalDatatypeT) -> float | None
+:canonical: ophyd_async.core._movable.MovableLogic.calculate_timeout
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.MovableLogic.calculate_timeout
+```
+
+````
+
+````{py:method} get_units_precision() -> tuple[str | None, int | None]
+:canonical: ophyd_async.core._movable.MovableLogic.get_units_precision
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.MovableLogic.get_units_precision
+```
+
+````
+
+````{py:method} move(new_position: ~ophyd_async.core._signal_backend.SignalDatatypeT, timeout: ~ophyd_async.core._movable.TimeoutCalculator) -> None
+:canonical: ophyd_async.core._movable.MovableLogic.move
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.MovableLogic.move
+```
+
+````
+
+`````
+
+````{py:exception} StoppedError()
+:canonical: ophyd_async.core._standard_base.StoppedError
+
+Bases: {py:obj}`RuntimeError`
+
+```{autodoc2-docstring} ophyd_async.core._standard_base.StoppedError
+```
+
+````
+
+`````{py:class} Logic
+:canonical: ophyd_async.core._standard_base.Logic
+
+Bases: {py:obj}`abc.ABC`
+
+```{autodoc2-docstring} ophyd_async.core._standard_base.Logic
+```
+
+````{py:method} ensure_stopped() -> None
+:canonical: ophyd_async.core._standard_base.Logic.ensure_stopped
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._standard_base.Logic.ensure_stopped
+```
+
+````
+
+`````
+
+`````{py:class} StandardMovable(name: str = '', connector: ~ophyd_async.core._device.DeviceConnector | None = None)
+:canonical: ophyd_async.core._movable.StandardMovable
+
+Bases: {py:obj}`ophyd_async.core._standard_base._StandardBase`, {py:obj}`bluesky.protocols.Locatable`\[{py:obj}`ophyd_async.core._signal_backend.SignalDatatypeT`\], {py:obj}`bluesky.protocols.Checkable`\[{py:obj}`ophyd_async.core._signal_backend.SignalDatatypeT`\], {py:obj}`bluesky.protocols.Stoppable`, {py:obj}`bluesky.protocols.Subscribable`\[{py:obj}`ophyd_async.core._signal_backend.SignalDatatypeT`\], {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._signal_backend.SignalDatatypeT`\]
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable
+```
+
+````{py:method} logic() -> ~ophyd_async.core._movable.MovableLogic[~ophyd_async.core._signal_backend.SignalDatatypeT]
+:canonical: ophyd_async.core._movable.StandardMovable.logic
+:abstractmethod:
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.logic
+```
+
+````
+
+````{py:method} check_value(value: ~ophyd_async.core._signal_backend.SignalDatatypeT) -> None
+:canonical: ophyd_async.core._movable.StandardMovable.check_value
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.check_value
+```
+
+````
+
+````{py:method} set(new_position: ~ophyd_async.core._signal_backend.SignalDatatypeT, timeout: ~ophyd_async.core._utils.CalculatableTimeout = CALCULATE_TIMEOUT) -> ~ophyd_async.core._status.WatchableAsyncStatus[~ophyd_async.core._signal_backend.SignalDatatypeT]
+:canonical: ophyd_async.core._movable.StandardMovable.set
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.set
+```
+
+````
+
+````{py:method} stop(*, success: bool = False) -> None
+:canonical: ophyd_async.core._movable.StandardMovable.stop
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.stop
+```
+
+````
+
+````{py:method} set_name(name: str, *, child_name_separator: str | None = None) -> None
+:canonical: ophyd_async.core._movable.StandardMovable.set_name
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.set_name
+```
+
+````
+
+````{py:method} locate() -> ~bluesky.protocols.Location[~ophyd_async.core._signal_backend.SignalDatatypeT]
+:canonical: ophyd_async.core._movable.StandardMovable.locate
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.locate
+```
+
+````
+
+````{py:method} subscribe_reading(function: ~ophyd_async.core._utils.Callback[dict[str, ~bluesky.protocols.Reading[~ophyd_async.core._signal_backend.SignalDatatypeT]]]) -> None
+:canonical: ophyd_async.core._movable.StandardMovable.subscribe_reading
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.subscribe_reading
+```
+
+````
+
+````{py:attribute} subscribe
+:canonical: ophyd_async.core._movable.StandardMovable.subscribe
+:value: >
+   None
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.subscribe
+```
+
+````
+
+````{py:method} clear_sub(function: ~ophyd_async.core._utils.Callback[dict[str, ~bluesky.protocols.Reading[~ophyd_async.core._signal_backend.SignalDatatypeT]]]) -> None
+:canonical: ophyd_async.core._movable.StandardMovable.clear_sub
+
+```{autodoc2-docstring} ophyd_async.core._movable.StandardMovable.clear_sub
+```
+
+````
+
+`````
+
+`````{py:class} InstantMovableMock(name: str = '', parent: ~ophyd_async.core._device.DeviceMock | None = None)
+:canonical: ophyd_async.core._movable.InstantMovableMock
+
+Bases: {py:obj}`ophyd_async.core._device.DeviceMock`\[{py:obj}`StandardMovable`\]
+
+```{autodoc2-docstring} ophyd_async.core._movable.InstantMovableMock
+```
+
+````{py:method} connect(device: ~ophyd_async.core._movable.StandardMovable) -> None
+:canonical: ophyd_async.core._movable.InstantMovableMock.connect
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.InstantMovableMock.connect
+```
+
+````
+
+`````
+
+````{py:data} TimeoutCalculator
+:canonical: ophyd_async.core._movable.TimeoutCalculator
+:value: >
+   None
+
+```{autodoc2-docstring} ophyd_async.core._movable.TimeoutCalculator
+```
+
+````
+
+````{py:function} watch_readback(logic: ~ophyd_async.core._movable.MovableLogic[~ophyd_async.core._signal_backend.SignalDatatypeT], status: ~ophyd_async.core._status.AsyncStatus, target: ~ophyd_async.core._signal_backend.SignalDatatypeT, initial: ~ophyd_async.core._signal_backend.SignalDatatypeT | None = None) -> ~collections.abc.AsyncGenerator[~ophyd_async.core._utils.WatcherUpdate[~ophyd_async.core._signal_backend.SignalDatatypeT], None]
+:canonical: ophyd_async.core._movable.watch_readback
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._movable.watch_readback
 ```
 ````
 
@@ -715,6 +1154,75 @@ Bases: {py:obj}`bluesky.protocols.HasName`, {py:obj}`typing.Protocol`
 
 `````
 
+`````{py:class} AsyncLocatable
+:canonical: ophyd_async.core._protocol.AsyncLocatable
+
+Bases: {py:obj}`ophyd_async.core._protocol.AsyncMovable`\[{py:obj}`ophyd_async.core._utils.T`\], {py:obj}`typing.Protocol`
+
+```{autodoc2-docstring} ophyd_async.core._protocol.AsyncLocatable
+```
+
+````{py:method} locate() -> ~bluesky.protocols.Location[~ophyd_async.core._utils.T]
+:canonical: ophyd_async.core._protocol.AsyncLocatable.locate
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._protocol.AsyncLocatable.locate
+```
+
+````
+
+`````
+
+`````{py:class} AsyncMovable
+:canonical: ophyd_async.core._protocol.AsyncMovable
+
+Bases: {py:obj}`typing.Protocol`\[{py:obj}`bluesky.protocols.T_co`\]
+
+```{autodoc2-docstring} ophyd_async.core._protocol.AsyncMovable
+```
+
+````{py:method} set(value: ~bluesky.protocols.T_co, /) -> ~ophyd_async.core._status.AsyncStatusBase
+:canonical: ophyd_async.core._protocol.AsyncMovable.set
+:abstractmethod:
+
+```{autodoc2-docstring} ophyd_async.core._protocol.AsyncMovable.set
+```
+
+````
+
+`````
+
+`````{py:class} AsyncPausable
+:canonical: ophyd_async.core._protocol.AsyncPausable
+
+Bases: {py:obj}`typing.Protocol`
+
+```{autodoc2-docstring} ophyd_async.core._protocol.AsyncPausable
+```
+
+````{py:method} pause() -> None
+:canonical: ophyd_async.core._protocol.AsyncPausable.pause
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._protocol.AsyncPausable.pause
+```
+
+````
+
+````{py:method} resume() -> None
+:canonical: ophyd_async.core._protocol.AsyncPausable.resume
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._protocol.AsyncPausable.resume
+```
+
+````
+
+`````
+
 `````{py:class} AsyncStageable
 :canonical: ophyd_async.core._protocol.AsyncStageable
 
@@ -723,7 +1231,7 @@ Bases: {py:obj}`typing.Protocol`
 ```{autodoc2-docstring} ophyd_async.core._protocol.AsyncStageable
 ```
 
-````{py:method} stage() -> ~ophyd_async.core._status.AsyncStatus
+````{py:method} stage() -> ~ophyd_async.core._status.AsyncStatusBase
 :canonical: ophyd_async.core._protocol.AsyncStageable.stage
 :abstractmethod:
 
@@ -732,7 +1240,7 @@ Bases: {py:obj}`typing.Protocol`
 
 ````
 
-````{py:method} unstage() -> ~ophyd_async.core._status.AsyncStatus
+````{py:method} unstage() -> ~ophyd_async.core._status.AsyncStatusBase
 :canonical: ophyd_async.core._protocol.AsyncStageable.unstage
 :abstractmethod:
 
@@ -753,15 +1261,15 @@ Bases: {py:obj}`typing.Protocol`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async
 
 ````
 
-`````{py:class} AsyncStatus(awaitable: ~collections.abc.Coroutine | ~asyncio.Task, name: str | None = None)
+`````{py:class} AsyncStatus(awaitable: ~collections.abc.Coroutine[~typing.Any, ~typing.Any, ~ophyd_async.core._utils.T] | ~asyncio.Task[~ophyd_async.core._utils.T], name: str | None = None)
 :canonical: ophyd_async.core._status.AsyncStatus
 
-Bases: {py:obj}`ophyd_async.core._status.AsyncStatusBase`
+Bases: {py:obj}`ophyd_async.core._status.AsyncStatusBase`\[{py:obj}`ophyd_async.core._utils.T`\]
 
 ```{autodoc2-docstring} ophyd_async.core._status.AsyncStatus
 ```
 
-````{py:method} wrap(f: ~collections.abc.Callable[~ophyd_async.core._utils.P, ~collections.abc.Coroutine]) -> ~collections.abc.Callable[~ophyd_async.core._utils.P, ~ophyd_async.core._status.AsyncStatus]
+````{py:method} wrap(f: ~collections.abc.Callable[~ophyd_async.core._utils.P, ~collections.abc.Coroutine[~typing.Any, ~typing.Any, ~ophyd_async.core._utils.V]]) -> ~collections.abc.Callable[~ophyd_async.core._utils.P, ~ophyd_async.core._status.AsyncStatus[~ophyd_async.core._utils.V]]
 :canonical: ophyd_async.core._status.AsyncStatus.wrap
 :classmethod:
 
@@ -772,15 +1280,15 @@ Bases: {py:obj}`ophyd_async.core._status.AsyncStatusBase`
 
 `````
 
-`````{py:class} WatchableAsyncStatus(iterator: ~collections.abc.AsyncIterator[~ophyd_async.core._utils.WatcherUpdate[~ophyd_async.core._utils.T]], name: str | None = None)
+`````{py:class} WatchableAsyncStatus(iterator: ~collections.abc.AsyncGenerator[~ophyd_async.core._utils.WatcherUpdate[~ophyd_async.core._utils.T], None], name: str | None = None, *, stop: ~asyncio.Future[Exception | None] | None = None)
 :canonical: ophyd_async.core._status.WatchableAsyncStatus
 
-Bases: {py:obj}`ophyd_async.core._status.AsyncStatusBase`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
+Bases: {py:obj}`ophyd_async.core._status.AsyncStatusBase`\[{py:obj}`None`\], {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
 
 ```{autodoc2-docstring} ophyd_async.core._status.WatchableAsyncStatus
 ```
 
-````{py:method} watch(watcher: ~ophyd_async.core._protocol.Watcher)
+````{py:method} watch(watcher: ~ophyd_async.core._protocol.Watcher[~ophyd_async.core._utils.T])
 :canonical: ophyd_async.core._status.WatchableAsyncStatus.watch
 
 ```{autodoc2-docstring} ophyd_async.core._status.WatchableAsyncStatus.watch
@@ -788,7 +1296,7 @@ Bases: {py:obj}`ophyd_async.core._status.AsyncStatusBase`, {py:obj}`typing.Gener
 
 ````
 
-````{py:method} wrap(f: ~collections.abc.Callable[~ophyd_async.core._utils.P, ~collections.abc.AsyncIterator[~ophyd_async.core._utils.WatcherUpdate[~ophyd_async.core._utils.T]]]) -> ~collections.abc.Callable[~ophyd_async.core._utils.P, ~ophyd_async.core._status.WatchableAsyncStatus[~ophyd_async.core._utils.T]]
+````{py:method} wrap(f: ~collections.abc.Callable[~ophyd_async.core._utils.P, ~collections.abc.AsyncGenerator[~ophyd_async.core._utils.WatcherUpdate[~ophyd_async.core._utils.V], None]]) -> ~collections.abc.Callable[~ophyd_async.core._utils.P, ~ophyd_async.core._status.WatchableAsyncStatus[~ophyd_async.core._utils.V]]
 :canonical: ophyd_async.core._status.WatchableAsyncStatus.wrap
 :classmethod:
 
@@ -916,6 +1424,14 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
 ```
 ````
 
+````{py:function} forward_watcher_updates(statuses: list[~ophyd_async.core._status.WatchableAsyncStatus], name: str, combine: bool = True) -> ~collections.abc.AsyncGenerator[~ophyd_async.core._utils.WatcherUpdate, None]
+:canonical: ophyd_async.core._status.forward_watcher_updates
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._status.forward_watcher_updates
+```
+````
+
 `````{py:class} Signal(backend: ~ophyd_async.core._signal_backend.SignalBackend[~ophyd_async.core._signal_backend.SignalDatatypeT], timeout: float | None = DEFAULT_TIMEOUT, name: str = '', attempts: int = 1)
 :canonical: ophyd_async.core._signal.Signal
 
@@ -1033,7 +1549,7 @@ Bases: {py:obj}`ophyd_async.core._signal.Signal`\[{py:obj}`ophyd_async.core._sig
 ```{autodoc2-docstring} ophyd_async.core._signal.SignalW
 ```
 
-````{py:method} set(value: ~ophyd_async.core._signal_backend.SignalDatatypeT, wait=True, timeout: ~ophyd_async.core._utils.CalculatableTimeout = CALCULATE_TIMEOUT) -> None
+````{py:method} set(value: ~ophyd_async.core._signal_backend.SignalDatatypeT, timeout: ~ophyd_async.core._utils.CalculatableTimeout = CALCULATE_TIMEOUT) -> None
 :canonical: ophyd_async.core._signal.SignalW.set
 :async:
 
@@ -1063,7 +1579,7 @@ Bases: {py:obj}`ophyd_async.core._signal.SignalR`\[{py:obj}`ophyd_async.core._si
 
 `````
 
-`````{py:class} SignalX(backend: ~ophyd_async.core._signal_backend.SignalBackend[~ophyd_async.core._signal_backend.SignalDatatypeT], timeout: float | None = DEFAULT_TIMEOUT, name: str = '', attempts: int = 1)
+`````{py:class} SignalX(backend: ~ophyd_async.core._signal_backend.SignalBackend, timeout: float | None = DEFAULT_TIMEOUT, name: str = '')
 :canonical: ophyd_async.core._signal.SignalX
 
 Bases: {py:obj}`ophyd_async.core._signal.Signal`
@@ -1071,7 +1587,7 @@ Bases: {py:obj}`ophyd_async.core._signal.Signal`
 ```{autodoc2-docstring} ophyd_async.core._signal.SignalX
 ```
 
-````{py:method} trigger(wait=True, timeout: ~ophyd_async.core._utils.CalculatableTimeout = CALCULATE_TIMEOUT) -> None
+````{py:method} trigger(timeout: ~ophyd_async.core._utils.CalculatableTimeout = CALCULATE_TIMEOUT) -> None
 :canonical: ophyd_async.core._signal.SignalX.trigger
 :async:
 
@@ -1085,7 +1601,7 @@ Bases: {py:obj}`ophyd_async.core._signal.Signal`
 `````{py:class} SignalBackend(datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT] | None)
 :canonical: ophyd_async.core._signal_backend.SignalBackend
 
-Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._signal_backend.SignalDatatypeT`\]
+Bases: {py:obj}`abc.ABC`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._signal_backend.SignalDatatypeT`\]
 
 ```{autodoc2-docstring} ophyd_async.core._signal_backend.SignalBackend
 ```
@@ -1109,7 +1625,7 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._signal_backend.Signa
 
 ````
 
-````{py:method} put(value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None, wait: bool)
+````{py:method} put(value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None)
 :canonical: ophyd_async.core._signal_backend.SignalBackend.put
 :abstractmethod:
 :async:
@@ -1149,12 +1665,12 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._signal_backend.Signa
 
 ````
 
-````{py:method} get_setpoint() -> ~ophyd_async.core._signal_backend.SignalDatatypeT
-:canonical: ophyd_async.core._signal_backend.SignalBackend.get_setpoint
+````{py:method} get_location() -> ~bluesky.protocols.Location[~ophyd_async.core._signal_backend.SignalDatatypeT]
+:canonical: ophyd_async.core._signal_backend.SignalBackend.get_location
 :abstractmethod:
 :async:
 
-```{autodoc2-docstring} ophyd_async.core._signal_backend.SignalBackend.get_setpoint
+```{autodoc2-docstring} ophyd_async.core._signal_backend.SignalBackend.get_location
 ```
 
 ````
@@ -1164,34 +1680,6 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._signal_backend.Signa
 :abstractmethod:
 
 ```{autodoc2-docstring} ophyd_async.core._signal_backend.SignalBackend.set_callback
-```
-
-````
-
-`````
-
-`````{py:class} SignalConnector(backend: ~ophyd_async.core._signal_backend.SignalBackend)
-:canonical: ophyd_async.core._signal.SignalConnector
-
-Bases: {py:obj}`ophyd_async.core._device.DeviceConnector`
-
-```{autodoc2-docstring} ophyd_async.core._signal.SignalConnector
-```
-
-````{py:method} connect_mock(device: ~ophyd_async.core._device.Device, mock: ~ophyd_async.core._device.LazyMock)
-:canonical: ophyd_async.core._signal.SignalConnector.connect_mock
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._signal.SignalConnector.connect_mock
-```
-
-````
-
-````{py:method} connect_real(device: ~ophyd_async.core._device.Device, timeout: float, force_reconnect: bool)
-:canonical: ophyd_async.core._signal.SignalConnector.connect_real
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._signal.SignalConnector.connect_real
 ```
 
 ````
@@ -1219,21 +1707,22 @@ Bases: {py:obj}`ophyd_async.core._device.DeviceConnector`
 ````
 
 ````{py:data} DTypeScalar_co
-:canonical: ophyd_async.core._signal_backend.DTypeScalar_co
+:canonical: ophyd_async.core._datatypes.DTypeScalar_co
 :value: >
    'TypeVar(...)'
 
-```{autodoc2-docstring} ophyd_async.core._signal_backend.DTypeScalar_co
+```{autodoc2-docstring} ophyd_async.core._datatypes.DTypeScalar_co
 ```
 
 ````
 
 ````{py:data} Array1D
-:canonical: ophyd_async.core._signal_backend.Array1D
+:canonical: ophyd_async.core._datatypes.Array1D
+:type: ~typing.TypeAlias
 :value: >
    None
 
-```{autodoc2-docstring} ophyd_async.core._signal_backend.Array1D
+```{autodoc2-docstring} ophyd_async.core._datatypes.Array1D
 ```
 
 ````
@@ -1279,49 +1768,59 @@ Bases: {py:obj}`enum.StrEnum`
 ````
 
 `````{py:class} Table(**kwargs)
-:canonical: ophyd_async.core._table.Table
+:canonical: ophyd_async.core._datatypes.Table
 
 Bases: {py:obj}`ophyd_async.core._utils.ConfinedModel`
 
-```{autodoc2-docstring} ophyd_async.core._table.Table
+```{autodoc2-docstring} ophyd_async.core._datatypes.Table
 ```
 
 ````{py:attribute} model_config
-:canonical: ophyd_async.core._table.Table.model_config
+:canonical: ophyd_async.core._datatypes.Table.model_config
 :value: >
    'ConfigDict(...)'
 
-```{autodoc2-docstring} ophyd_async.core._table.Table.model_config
+```{autodoc2-docstring} ophyd_async.core._datatypes.Table.model_config
 ```
 
 ````
 
-````{py:method} empty() -> ~ophyd_async.core._table.TableSubclass
-:canonical: ophyd_async.core._table.Table.empty
+````{py:method} empty() -> ~ophyd_async.core._datatypes.TableSubclass
+:canonical: ophyd_async.core._datatypes.Table.empty
 :classmethod:
 
-```{autodoc2-docstring} ophyd_async.core._table.Table.empty
+```{autodoc2-docstring} ophyd_async.core._datatypes.Table.empty
 ```
 
 ````
 
 ````{py:method} numpy_dtype() -> ~numpy.dtype
-:canonical: ophyd_async.core._table.Table.numpy_dtype
+:canonical: ophyd_async.core._datatypes.Table.numpy_dtype
 
-```{autodoc2-docstring} ophyd_async.core._table.Table.numpy_dtype
+```{autodoc2-docstring} ophyd_async.core._datatypes.Table.numpy_dtype
 ```
 
 ````
 
 ````{py:method} numpy_table(selection: slice | None = None) -> ~numpy.ndarray
-:canonical: ophyd_async.core._table.Table.numpy_table
+:canonical: ophyd_async.core._datatypes.Table.numpy_table
 
-```{autodoc2-docstring} ophyd_async.core._table.Table.numpy_table
+```{autodoc2-docstring} ophyd_async.core._datatypes.Table.numpy_table
 ```
 
 ````
 
 `````
+
+````{py:exception} TransitionError()
+:canonical: ophyd_async.core._standard_base.TransitionError
+
+Bases: {py:obj}`RuntimeError`
+
+```{autodoc2-docstring} ophyd_async.core._standard_base.TransitionError
+```
+
+````
 
 `````{py:class} SignalMetadata()
 :canonical: ophyd_async.core._signal_backend.SignalMetadata
@@ -1387,7 +1886,7 @@ Bases: {py:obj}`typing.TypedDict`
 
 ````
 
-`````{py:class} SoftSignalBackend(datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT] | None, initial_value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None = None, units: str | None = None, precision: int | None = None)
+`````{py:class} SoftSignalBackend(datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT] | None, initial_value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None = None, units: str | None = None, precision: int | None = None, *, getter: ~ophyd_async.core._soft_signal_backend.Getter[~ophyd_async.core._signal_backend.SignalDatatypeT] | None = None, setter: ~ophyd_async.core._soft_signal_backend.Setter[~ophyd_async.core._signal_backend.SignalDatatypeT] | None = None, poll_period: float | None = None)
 :canonical: ophyd_async.core._soft_signal_backend.SoftSignalBackend
 
 Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_async.core._signal_backend.SignalDatatypeT`\]
@@ -1395,7 +1894,7 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 ```{autodoc2-docstring} ophyd_async.core._soft_signal_backend.SoftSignalBackend
 ```
 
-````{py:method} set_value(value: ~ophyd_async.core._signal_backend.SignalDatatypeT)
+````{py:method} set_value(value: ~ophyd_async.core._signal_backend.SignalDatatypeT, timestamp: float | None = None, alarm_severity: int = 0)
 :canonical: ophyd_async.core._soft_signal_backend.SoftSignalBackend.set_value
 
 ```{autodoc2-docstring} ophyd_async.core._soft_signal_backend.SoftSignalBackend.set_value
@@ -1420,7 +1919,7 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 
 ````
 
-````{py:method} put(value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None, wait: bool) -> None
+````{py:method} put(value: ~typing.Any) -> None
 :canonical: ophyd_async.core._soft_signal_backend.SoftSignalBackend.put
 :async:
 
@@ -1456,11 +1955,11 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 
 ````
 
-````{py:method} get_setpoint() -> ~ophyd_async.core._signal_backend.SignalDatatypeT
-:canonical: ophyd_async.core._soft_signal_backend.SoftSignalBackend.get_setpoint
+````{py:method} get_location() -> ~bluesky.protocols.Location[~ophyd_async.core._signal_backend.SignalDatatypeT]
+:canonical: ophyd_async.core._soft_signal_backend.SoftSignalBackend.get_location
 :async:
 
-```{autodoc2-docstring} ophyd_async.core._soft_signal_backend.SoftSignalBackend.get_setpoint
+```{autodoc2-docstring} ophyd_async.core._soft_signal_backend.SoftSignalBackend.get_location
 ```
 
 ````
@@ -1475,14 +1974,14 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 
 `````
 
-````{py:function} soft_signal_r_and_setter(datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT], initial_value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None = None, name: str = '', units: str | None = None, precision: int | None = None) -> tuple[~ophyd_async.core._signal.SignalR[~ophyd_async.core._signal_backend.SignalDatatypeT], ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeT], None]]
+````{py:function} soft_signal_r_and_setter(datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT], initial_value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None = None, name: str = '', units: str | None = None, precision: int | None = None, *, getter: ~ophyd_async.core._soft_signal_backend.Getter[~ophyd_async.core._signal_backend.SignalDatatypeT] | None = None, poll_period: float | None = None) -> tuple[~ophyd_async.core._signal.SignalR[~ophyd_async.core._signal_backend.SignalDatatypeT], ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeT], None]]
 :canonical: ophyd_async.core._signal.soft_signal_r_and_setter
 
 ```{autodoc2-docstring} ophyd_async.core._signal.soft_signal_r_and_setter
 ```
 ````
 
-````{py:function} soft_signal_rw(datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT], initial_value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None = None, name: str = '', units: str | None = None, precision: int | None = None) -> ~ophyd_async.core._signal.SignalRW[~ophyd_async.core._signal_backend.SignalDatatypeT]
+````{py:function} soft_signal_rw(datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT], initial_value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None = None, name: str = '', units: str | None = None, precision: int | None = None, *, getter: ~ophyd_async.core._soft_signal_backend.Getter[~ophyd_async.core._signal_backend.SignalDatatypeT] | None = None, setter: ~ophyd_async.core._soft_signal_backend.Setter[~ophyd_async.core._signal_backend.SignalDatatypeT] | None = None, poll_period: float | None = None) -> ~ophyd_async.core._signal.SignalRW[~ophyd_async.core._signal_backend.SignalDatatypeT]
 :canonical: ophyd_async.core._signal.soft_signal_rw
 
 ```{autodoc2-docstring} ophyd_async.core._signal.soft_signal_rw
@@ -1526,6 +2025,22 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 ```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend
 ```
 
+````{py:method} set_mock_put_callback(callback: ~ophyd_async.core._mock_signal_backend.MockPutCallback | None)
+:canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.set_mock_put_callback
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend.set_mock_put_callback
+```
+
+````
+
+````{py:method} set_mock_callback_filter(filter: ~ophyd_async.core._mock_signal_backend.MockCallbackFilter | None)
+:canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.set_mock_callback_filter
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend.set_mock_callback_filter
+```
+
+````
+
 ````{py:method} put_mock() -> ~unittest.mock.AsyncMock
 :canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.put_mock
 
@@ -1534,10 +2049,26 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 
 ````
 
-````{py:method} set_value(value: ~ophyd_async.core._signal_backend.SignalDatatypeT)
+````{py:method} set_value(value: ~ophyd_async.core._signal_backend.SignalDatatypeT, timestamp: float | None = None, alarm_severity: int = 0)
 :canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.set_value
 
 ```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend.set_value
+```
+
+````
+
+````{py:method} set_units(units: str)
+:canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.set_units
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend.set_units
+```
+
+````
+
+````{py:method} set_precision(precision: int)
+:canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.set_precision
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend.set_precision
 ```
 
 ````
@@ -1567,7 +2098,7 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 
 ````
 
-````{py:method} put(value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None, wait: bool)
+````{py:method} put(value: ~ophyd_async.core._signal_backend.SignalDatatypeT | None)
 :canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.put
 :async:
 
@@ -1594,11 +2125,11 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 
 ````
 
-````{py:method} get_setpoint() -> ~ophyd_async.core._signal_backend.SignalDatatypeT
-:canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.get_setpoint
+````{py:method} get_location() -> ~bluesky.protocols.Location[~ophyd_async.core._signal_backend.SignalDatatypeT]
+:canonical: ophyd_async.core._mock_signal_backend.MockSignalBackend.get_location
 :async:
 
-```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend.get_setpoint
+```{autodoc2-docstring} ophyd_async.core._mock_signal_backend.MockSignalBackend.get_location
 ```
 
 ````
@@ -1636,7 +2167,14 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 ```
 ````
 
-````{py:function} set_mock_value(signal: ~ophyd_async.core._signal.Signal[~ophyd_async.core._signal_backend.SignalDatatypeT], value: ~ophyd_async.core._signal_backend.SignalDatatypeT)
+````{py:function} set_mock_attr(device: ~ophyd_async.core._device.Device, attr: str, mock: ~ophyd_async.core._mock_signal_utils.MockT) -> ~ophyd_async.core._mock_signal_utils.MockT
+:canonical: ophyd_async.core._mock_signal_utils.set_mock_attr
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_attr
+```
+````
+
+````{py:function} set_mock_value(signal: ~ophyd_async.core._signal.Signal[~ophyd_async.core._signal_backend.SignalDatatypeT], value: ~ophyd_async.core._signal_backend.SignalDatatypeT, timestamp: float | None = None, alarm_severity: int = 0)
 :canonical: ophyd_async.core._mock_signal_utils.set_mock_value
 
 ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_value
@@ -1657,10 +2195,40 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 ```
 ````
 
-````{py:function} callback_on_mock_put(signal: ~ophyd_async.core._signal.Signal[~ophyd_async.core._signal_backend.SignalDatatypeT], callback: ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeT, bool], ~ophyd_async.core._signal_backend.SignalDatatypeT | None] | ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeT, bool], ~collections.abc.Awaitable[~ophyd_async.core._signal_backend.SignalDatatypeT | None]])
+````{py:function} get_mock_execute(command: ~ophyd_async.core._command.Command) -> ~unittest.mock.AsyncMock
+:canonical: ophyd_async.core._mock_signal_utils.get_mock_execute
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.get_mock_execute
+```
+````
+
+````{py:function} callback_on_mock_put(signal: ~ophyd_async.core._signal.Signal[~ophyd_async.core._signal_backend.SignalDatatypeT], callback: ~ophyd_async.core._mock_signal_backend.MockPutCallback) -> ~ophyd_async.core._mock_signal_utils.MockPutHandle
 :canonical: ophyd_async.core._mock_signal_utils.callback_on_mock_put
 
 ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.callback_on_mock_put
+```
+````
+
+`````{py:class} MockPutHandle(backend: ~ophyd_async.core._mock_signal_backend.MockSignalBackend, callback: ~ophyd_async.core._mock_signal_backend.MockPutCallback)
+:canonical: ophyd_async.core._mock_signal_utils.MockPutHandle
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.MockPutHandle
+```
+
+````{py:method} cancel()
+:canonical: ophyd_async.core._mock_signal_utils.MockPutHandle.cancel
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.MockPutHandle.cancel
+```
+
+````
+
+`````
+
+````{py:function} callback_on_mock_execute(command: ~ophyd_async.core._command.Command, callback: ~ophyd_async.core._command.MockExecuteCallback)
+:canonical: ophyd_async.core._mock_signal_utils.callback_on_mock_execute
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.callback_on_mock_execute
 ```
 ````
 
@@ -1675,6 +2243,27 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 :canonical: ophyd_async.core._mock_signal_utils.set_mock_put_proceeds
 
 ```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_put_proceeds
+```
+````
+
+````{py:function} set_callback_filter(signal: ~ophyd_async.core._signal.Signal[~ophyd_async.core._signal_backend.SignalDatatypeT], filter: ~ophyd_async.core._mock_signal_backend.MockCallbackFilter)
+:canonical: ophyd_async.core._mock_signal_utils.set_callback_filter
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_callback_filter
+```
+````
+
+````{py:function} set_mock_units(signal: ~ophyd_async.core._signal.Signal, units: str)
+:canonical: ophyd_async.core._mock_signal_utils.set_mock_units
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_units
+```
+````
+
+````{py:function} set_mock_precision(signal: ~ophyd_async.core._signal.Signal, precision: int)
+:canonical: ophyd_async.core._mock_signal_utils.set_mock_precision
+
+```{autodoc2-docstring} ophyd_async.core._mock_signal_utils.set_mock_precision
 ```
 ````
 
@@ -1710,7 +2299,7 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 ```
 ````
 
-````{py:function} set_and_wait_for_other_value(set_signal: ~ophyd_async.core._signal.SignalW[~ophyd_async.core._signal_backend.SignalDatatypeT], set_value: ~ophyd_async.core._signal_backend.SignalDatatypeT, match_signal: ~ophyd_async.core._signal.SignalR[~ophyd_async.core._signal_backend.SignalDatatypeV], match_value: ~ophyd_async.core._signal_backend.SignalDatatypeV | ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeV], bool], timeout: float = DEFAULT_TIMEOUT, set_timeout: float | None = None, wait_for_set_completion: bool = True) -> ~ophyd_async.core._status.AsyncStatus
+````{py:function} set_and_wait_for_other_value(set_signal: ~ophyd_async.core._signal.SignalW[~ophyd_async.core._signal_backend.SignalDatatypeT], set_value: ~ophyd_async.core._signal_backend.SignalDatatypeT, match_signal: ~ophyd_async.core._signal.SignalR[~ophyd_async.core._signal_backend.SignalDatatypeV], match_value: ~ophyd_async.core._signal_backend.SignalDatatypeV | ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeV], bool], timeout: float | None = DEFAULT_TIMEOUT, set_timeout: float | None = None, wait_for_set_completion: bool = True) -> ~ophyd_async.core._status.AsyncStatus
 :canonical: ophyd_async.core._signal.set_and_wait_for_other_value
 :async:
 
@@ -1747,31 +2336,23 @@ Bases: {py:obj}`ophyd_async.core._signal_backend.SignalBackend`\[{py:obj}`ophyd_
 ```
 ````
 
+````{py:class} SignalDict()
+:canonical: ophyd_async.core._signal.SignalDict
+
+Bases: {py:obj}`dict`\[{py:obj}`ophyd_async.core._signal.SignalR`\, {py:obj}`typing.Any`\]
+
+```{autodoc2-docstring} ophyd_async.core._signal.SignalDict
+```
+
+````
+
 `````{py:class} StandardReadable(name: str = '', connector: ~ophyd_async.core._device.DeviceConnector | None = None)
 :canonical: ophyd_async.core._readable.StandardReadable
 
-Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`ophyd_async.core._protocol.AsyncReadable`, {py:obj}`ophyd_async.core._protocol.AsyncConfigurable`, {py:obj}`ophyd_async.core._protocol.AsyncStageable`, {py:obj}`bluesky.protocols.HasHints`
+Bases: {py:obj}`ophyd_async.core._standard_base._StandardBase`, {py:obj}`ophyd_async.core._protocol.AsyncReadable`, {py:obj}`ophyd_async.core._protocol.AsyncConfigurable`, {py:obj}`bluesky.protocols.HasHints`
 
 ```{autodoc2-docstring} ophyd_async.core._readable.StandardReadable
 ```
-
-````{py:method} stage() -> None
-:canonical: ophyd_async.core._readable.StandardReadable.stage
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._readable.StandardReadable.stage
-```
-
-````
-
-````{py:method} unstage() -> None
-:canonical: ophyd_async.core._readable.StandardReadable.unstage
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._readable.StandardReadable.unstage
-```
-
-````
 
 ````{py:method} describe_configuration() -> dict[str, ~event_model.DataKey]
 :canonical: ophyd_async.core._readable.StandardReadable.describe_configuration
@@ -1896,13 +2477,379 @@ Bases: {py:obj}`enum.Enum`
 
 `````
 
-`````{py:class} StandardDetector(controller: ~ophyd_async.core._detector.DetectorControllerT, writer: ~ophyd_async.core._detector.DetectorWriterT, config_sigs: ~collections.abc.Sequence[~ophyd_async.core._signal.SignalR] = (), name: str = '', connector: ~ophyd_async.core._device.DeviceConnector | None = None)
+`````{py:class} DetectorTrigger(*args, **kwds)
+:canonical: ophyd_async.core._detector.DetectorTrigger
+
+Bases: {py:obj}`enum.Enum`
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger
+```
+
+````{py:attribute} INTERNAL
+:canonical: ophyd_async.core._detector.DetectorTrigger.INTERNAL
+:value: >
+   'INTERNAL'
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger.INTERNAL
+```
+
+````
+
+````{py:attribute} EXTERNAL_EDGE
+:canonical: ophyd_async.core._detector.DetectorTrigger.EXTERNAL_EDGE
+:value: >
+   'EXTERNAL_EDGE'
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger.EXTERNAL_EDGE
+```
+
+````
+
+````{py:attribute} EXTERNAL_LEVEL
+:canonical: ophyd_async.core._detector.DetectorTrigger.EXTERNAL_LEVEL
+:value: >
+   'EXTERNAL_LEVEL'
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger.EXTERNAL_LEVEL
+```
+
+````
+
+`````
+
+`````{py:class} TriggerInfo(/, **data: ~typing.Any)
+:canonical: ophyd_async.core._detector.TriggerInfo
+
+Bases: {py:obj}`ophyd_async.core._utils.ConfinedModel`
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo
+```
+
+````{py:attribute} trigger
+:canonical: ophyd_async.core._detector.TriggerInfo.trigger
+:type: ~ophyd_async.core._detector.DetectorTrigger
+:value: >
+   'Field(...)'
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.trigger
+```
+
+````
+
+````{py:attribute} livetime
+:canonical: ophyd_async.core._detector.TriggerInfo.livetime
+:type: float
+:value: >
+   'Field(...)'
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.livetime
+```
+
+````
+
+````{py:attribute} deadtime
+:canonical: ophyd_async.core._detector.TriggerInfo.deadtime
+:type: float
+:value: >
+   'Field(...)'
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.deadtime
+```
+
+````
+
+````{py:attribute} exposures_per_collection
+:canonical: ophyd_async.core._detector.TriggerInfo.exposures_per_collection
+:type: ~pydantic.PositiveInt
+:value: >
+   'Field(...)'
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.exposures_per_collection
+```
+
+````
+
+````{py:attribute} collections_per_event
+:canonical: ophyd_async.core._detector.TriggerInfo.collections_per_event
+:type: ~pydantic.PositiveInt
+:value: >
+   'Field(...)'
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.collections_per_event
+```
+
+````
+
+````{py:attribute} number_of_events
+:canonical: ophyd_async.core._detector.TriggerInfo.number_of_events
+:type: ~pydantic.NonNegativeInt
+:value: >
+   'Field(...)'
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.number_of_events
+```
+
+````
+
+````{py:attribute} exposure_timeout
+:canonical: ophyd_async.core._detector.TriggerInfo.exposure_timeout
+:type: float
+:value: >
+   'Field(...)'
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.exposure_timeout
+```
+
+````
+
+````{py:attribute} collection_timeout
+:canonical: ophyd_async.core._detector.TriggerInfo.collection_timeout
+:type: float
+:value: >
+   'Field(...)'
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.collection_timeout
+```
+
+````
+
+````{py:method} number_of_collections() -> int
+:canonical: ophyd_async.core._detector.TriggerInfo.number_of_collections
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.number_of_collections
+```
+
+````
+
+````{py:method} number_of_exposures() -> int
+:canonical: ophyd_async.core._detector.TriggerInfo.number_of_exposures
+
+```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.number_of_exposures
+```
+
+````
+
+`````
+
+`````{py:class} DetectorTriggerLogic
+:canonical: ophyd_async.core._detector.DetectorTriggerLogic
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic
+```
+
+````{py:method} config_sigs() -> set[~ophyd_async.core._signal.SignalR]
+:canonical: ophyd_async.core._detector.DetectorTriggerLogic.config_sigs
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic.config_sigs
+```
+
+````
+
+````{py:method} get_deadtime(config_values: ~ophyd_async.core._signal.SignalDict) -> float
+:canonical: ophyd_async.core._detector.DetectorTriggerLogic.get_deadtime
+:abstractmethod:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic.get_deadtime
+```
+
+````
+
+````{py:method} prepare_internal(num: int, livetime: float, deadtime: float)
+:canonical: ophyd_async.core._detector.DetectorTriggerLogic.prepare_internal
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic.prepare_internal
+```
+
+````
+
+````{py:method} prepare_edge(num: int, livetime: float)
+:canonical: ophyd_async.core._detector.DetectorTriggerLogic.prepare_edge
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic.prepare_edge
+```
+
+````
+
+````{py:method} prepare_level(num: int)
+:canonical: ophyd_async.core._detector.DetectorTriggerLogic.prepare_level
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic.prepare_level
+```
+
+````
+
+````{py:method} prepare_exposures_per_collection(exposures_per_collection: int)
+:canonical: ophyd_async.core._detector.DetectorTriggerLogic.prepare_exposures_per_collection
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic.prepare_exposures_per_collection
+```
+
+````
+
+````{py:method} default_trigger_info() -> ~ophyd_async.core._detector.TriggerInfo
+:canonical: ophyd_async.core._detector.DetectorTriggerLogic.default_trigger_info
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorTriggerLogic.default_trigger_info
+```
+
+````
+
+`````
+
+`````{py:class} DetectorAcquireLogic
+:canonical: ophyd_async.core._detector.DetectorAcquireLogic
+
+Bases: {py:obj}`abc.ABC`
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorAcquireLogic
+```
+
+````{py:method} ensure_ready()
+:canonical: ophyd_async.core._detector.DetectorAcquireLogic.ensure_ready
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorAcquireLogic.ensure_ready
+```
+
+````
+
+````{py:method} start_acquiring()
+:canonical: ophyd_async.core._detector.DetectorAcquireLogic.start_acquiring
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorAcquireLogic.start_acquiring
+```
+
+````
+
+````{py:method} wait_for_idle()
+:canonical: ophyd_async.core._detector.DetectorAcquireLogic.wait_for_idle
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorAcquireLogic.wait_for_idle
+```
+
+````
+
+````{py:method} ensure_stopped()
+:canonical: ophyd_async.core._detector.DetectorAcquireLogic.ensure_stopped
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorAcquireLogic.ensure_stopped
+```
+
+````
+
+`````
+
+`````{py:class} DetectorDataLogic
+:canonical: ophyd_async.core._detector.DetectorDataLogic
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorDataLogic
+```
+
+````{py:attribute} datakey_suffix
+:canonical: ophyd_async.core._detector.DetectorDataLogic.datakey_suffix
+:type: str
+:value: <Multiline-String>
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorDataLogic.datakey_suffix
+```
+
+````
+
+````{py:method} prepare_single(datakey_name: str) -> ~ophyd_async.core._data_providers.ReadableDataProvider
+:canonical: ophyd_async.core._detector.DetectorDataLogic.prepare_single
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorDataLogic.prepare_single
+```
+
+````
+
+````{py:method} prepare_unbounded(datakey_name: str) -> ~ophyd_async.core._data_providers.StreamableDataProvider
+:canonical: ophyd_async.core._detector.DetectorDataLogic.prepare_unbounded
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorDataLogic.prepare_unbounded
+```
+
+````
+
+````{py:method} get_hinted_fields(datakey_name: str) -> ~collections.abc.Sequence[str]
+:canonical: ophyd_async.core._detector.DetectorDataLogic.get_hinted_fields
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorDataLogic.get_hinted_fields
+```
+
+````
+
+````{py:method} stop() -> None
+:canonical: ophyd_async.core._detector.DetectorDataLogic.stop
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.DetectorDataLogic.stop
+```
+
+````
+
+`````
+
+`````{py:class} StandardDetector(name: str = '', connector: ~ophyd_async.core._device.DeviceConnector | None = None)
 :canonical: ophyd_async.core._detector.StandardDetector
 
-Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`bluesky.protocols.Stageable`, {py:obj}`ophyd_async.core._protocol.AsyncConfigurable`, {py:obj}`ophyd_async.core._protocol.AsyncReadable`, {py:obj}`bluesky.protocols.Triggerable`, {py:obj}`bluesky.protocols.Preparable`, {py:obj}`bluesky.protocols.Flyable`, {py:obj}`bluesky.protocols.Collectable`, {py:obj}`bluesky.protocols.WritesStreamAssets`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._detector.DetectorControllerT`\, {py:obj}`ophyd_async.core._detector.DetectorWriterT`\]
+Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`bluesky.protocols.Stageable`, {py:obj}`ophyd_async.core._protocol.AsyncConfigurable`, {py:obj}`ophyd_async.core._protocol.AsyncReadable`, {py:obj}`bluesky.protocols.Triggerable`, {py:obj}`bluesky.protocols.Preparable`, {py:obj}`bluesky.protocols.Flyable`, {py:obj}`bluesky.protocols.Collectable`, {py:obj}`bluesky.protocols.WritesStreamAssets`, {py:obj}`bluesky.protocols.HasHints`
 
 ```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector
 ```
+
+````{py:method} events_to_kickoff() -> ~ophyd_async.core._signal.SignalRW[int]
+:canonical: ophyd_async.core._detector.StandardDetector.events_to_kickoff
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.events_to_kickoff
+```
+
+````
+
+````{py:method} add_detector_logics(*logics: ~ophyd_async.core._detector.DetectorTriggerLogic | ~ophyd_async.core._detector.DetectorAcquireLogic | ~ophyd_async.core._detector.DetectorDataLogic) -> None
+:canonical: ophyd_async.core._detector.StandardDetector.add_detector_logics
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.add_detector_logics
+```
+
+````
+
+````{py:method} add_config_signals(*signals: ~ophyd_async.core._signal.SignalR) -> None
+:canonical: ophyd_async.core._detector.StandardDetector.add_config_signals
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.add_config_signals
+```
+
+````
+
+````{py:method} get_trigger_deadtime(settings: ~ophyd_async.core._settings.Settings | None = None) -> tuple[set[~ophyd_async.core._detector.DetectorTrigger], float | None]
+:canonical: ophyd_async.core._detector.StandardDetector.get_trigger_deadtime
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.get_trigger_deadtime
+```
+
+````
 
 ````{py:method} stage() -> None
 :canonical: ophyd_async.core._detector.StandardDetector.stage
@@ -1913,65 +2860,20 @@ Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`bluesky.protocols.Sta
 
 ````
 
-````{py:method} unstage() -> None
-:canonical: ophyd_async.core._detector.StandardDetector.unstage
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.unstage
-```
-
-````
-
-````{py:method} read_configuration() -> dict[str, ~bluesky.protocols.Reading]
-:canonical: ophyd_async.core._detector.StandardDetector.read_configuration
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.read_configuration
-```
-
-````
-
-````{py:method} describe_configuration() -> dict[str, ~event_model.DataKey]
-:canonical: ophyd_async.core._detector.StandardDetector.describe_configuration
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.describe_configuration
-```
-
-````
-
-````{py:method} read() -> dict[str, ~bluesky.protocols.Reading]
-:canonical: ophyd_async.core._detector.StandardDetector.read
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.read
-```
-
-````
-
-````{py:method} describe() -> dict[str, ~event_model.DataKey]
-:canonical: ophyd_async.core._detector.StandardDetector.describe
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.describe
-```
-
-````
-
-````{py:method} trigger() -> None
-:canonical: ophyd_async.core._detector.StandardDetector.trigger
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.trigger
-```
-
-````
-
 ````{py:method} prepare(value: ~ophyd_async.core._detector.TriggerInfo) -> None
 :canonical: ophyd_async.core._detector.StandardDetector.prepare
 :async:
 
 ```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.prepare
+```
+
+````
+
+````{py:method} trigger() -> ~collections.abc.AsyncGenerator[~ophyd_async.core._utils.WatcherUpdate[int], None]
+:canonical: ophyd_async.core._detector.StandardDetector.trigger
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.trigger
 ```
 
 ````
@@ -1994,11 +2896,56 @@ Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`bluesky.protocols.Sta
 
 ````
 
+````{py:method} describe_configuration() -> dict[str, ~event_model.DataKey]
+:canonical: ophyd_async.core._detector.StandardDetector.describe_configuration
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.describe_configuration
+```
+
+````
+
+````{py:method} read_configuration() -> dict[str, ~bluesky.protocols.Reading]
+:canonical: ophyd_async.core._detector.StandardDetector.read_configuration
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.read_configuration
+```
+
+````
+
+````{py:method} describe() -> dict[str, ~event_model.DataKey]
+:canonical: ophyd_async.core._detector.StandardDetector.describe
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.describe
+```
+
+````
+
 ````{py:method} describe_collect() -> dict[str, ~event_model.DataKey]
 :canonical: ophyd_async.core._detector.StandardDetector.describe_collect
 :async:
 
 ```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.describe_collect
+```
+
+````
+
+````{py:property} hints
+:canonical: ophyd_async.core._detector.StandardDetector.hints
+:type: ~bluesky.protocols.Hints
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.hints
+```
+
+````
+
+````{py:method} read() -> dict[str, ~bluesky.protocols.Reading]
+:canonical: ophyd_async.core._detector.StandardDetector.read
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.read
 ```
 
 ````
@@ -2021,322 +2968,83 @@ Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`bluesky.protocols.Sta
 
 ````
 
-````{py:property} hints
-:canonical: ophyd_async.core._detector.StandardDetector.hints
-:type: ~bluesky.protocols.Hints
+````{py:method} unstage() -> None
+:canonical: ophyd_async.core._detector.StandardDetector.unstage
+:async:
 
-```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.hints
+```{autodoc2-docstring} ophyd_async.core._detector.StandardDetector.unstage
 ```
 
 ````
 
 `````
 
-`````{py:class} TriggerInfo(/, **data: ~typing.Any)
-:canonical: ophyd_async.core._detector.TriggerInfo
+`````{py:class} PathInfo(/, **data: ~typing.Any)
+:canonical: ophyd_async.core._path_providers.PathInfo
 
 Bases: {py:obj}`ophyd_async.core._utils.ConfinedModel`
 
-```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo
-```
-
-````{py:attribute} number_of_events
-:canonical: ophyd_async.core._detector.TriggerInfo.number_of_events
-:type: ~pydantic.NonNegativeInt | list[~pydantic.NonNegativeInt]
-:value: >
-   'Field(...)'
-
-```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.number_of_events
-```
-
-````
-
-````{py:attribute} trigger
-:canonical: ophyd_async.core._detector.TriggerInfo.trigger
-:type: ~ophyd_async.core._detector.DetectorTrigger
-:value: >
-   'Field(...)'
-
-```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.trigger
-```
-
-````
-
-````{py:attribute} deadtime
-:canonical: ophyd_async.core._detector.TriggerInfo.deadtime
-:type: float
-:value: >
-   'Field(...)'
-
-```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.deadtime
-```
-
-````
-
-````{py:attribute} livetime
-:canonical: ophyd_async.core._detector.TriggerInfo.livetime
-:type: float | None
-:value: >
-   'Field(...)'
-
-```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.livetime
-```
-
-````
-
-````{py:attribute} exposure_timeout
-:canonical: ophyd_async.core._detector.TriggerInfo.exposure_timeout
-:type: float | None
-:value: >
-   'Field(...)'
-
-```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.exposure_timeout
-```
-
-````
-
-````{py:attribute} exposures_per_event
-:canonical: ophyd_async.core._detector.TriggerInfo.exposures_per_event
-:type: ~pydantic.PositiveInt
-:value: >
-   1
-
-```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.exposures_per_event
-```
-
-````
-
-````{py:method} total_number_of_exposures() -> int
-:canonical: ophyd_async.core._detector.TriggerInfo.total_number_of_exposures
-
-```{autodoc2-docstring} ophyd_async.core._detector.TriggerInfo.total_number_of_exposures
-```
-
-````
-
-`````
-
-`````{py:class} DetectorTrigger(*args, **kwds)
-:canonical: ophyd_async.core._detector.DetectorTrigger
-
-Bases: {py:obj}`enum.Enum`
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger
-```
-
-````{py:attribute} INTERNAL
-:canonical: ophyd_async.core._detector.DetectorTrigger.INTERNAL
-:value: >
-   'INTERNAL'
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger.INTERNAL
-```
-
-````
-
-````{py:attribute} EDGE_TRIGGER
-:canonical: ophyd_async.core._detector.DetectorTrigger.EDGE_TRIGGER
-:value: >
-   'EDGE_TRIGGER'
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger.EDGE_TRIGGER
-```
-
-````
-
-````{py:attribute} CONSTANT_GATE
-:canonical: ophyd_async.core._detector.DetectorTrigger.CONSTANT_GATE
-:value: >
-   'CONSTANT_GATE'
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger.CONSTANT_GATE
-```
-
-````
-
-````{py:attribute} VARIABLE_GATE
-:canonical: ophyd_async.core._detector.DetectorTrigger.VARIABLE_GATE
-:value: >
-   'VARIABLE_GATE'
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorTrigger.VARIABLE_GATE
-```
-
-````
-
-`````
-
-`````{py:class} DetectorController
-:canonical: ophyd_async.core._detector.DetectorController
-
-Bases: {py:obj}`abc.ABC`
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorController
-```
-
-````{py:method} get_deadtime(exposure: float | None) -> float
-:canonical: ophyd_async.core._detector.DetectorController.get_deadtime
-:abstractmethod:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorController.get_deadtime
-```
-
-````
-
-````{py:method} prepare(trigger_info: ~ophyd_async.core._detector.TriggerInfo) -> None
-:canonical: ophyd_async.core._detector.DetectorController.prepare
-:abstractmethod:
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorController.prepare
-```
-
-````
-
-````{py:method} arm() -> None
-:canonical: ophyd_async.core._detector.DetectorController.arm
-:abstractmethod:
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorController.arm
-```
-
-````
-
-````{py:method} wait_for_idle()
-:canonical: ophyd_async.core._detector.DetectorController.wait_for_idle
-:abstractmethod:
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorController.wait_for_idle
-```
-
-````
-
-````{py:method} disarm()
-:canonical: ophyd_async.core._detector.DetectorController.disarm
-:abstractmethod:
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorController.disarm
-```
-
-````
-
-`````
-
-`````{py:class} DetectorWriter
-:canonical: ophyd_async.core._detector.DetectorWriter
-
-Bases: {py:obj}`abc.ABC`
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorWriter
-```
-
-````{py:method} open(name: str, exposures_per_event: ~pydantic.PositiveInt = 1) -> dict[str, ~event_model.DataKey]
-:canonical: ophyd_async.core._detector.DetectorWriter.open
-:abstractmethod:
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorWriter.open
-```
-
-````
-
-````{py:method} get_hints(name: str) -> ~bluesky.protocols.Hints
-:canonical: ophyd_async.core._detector.DetectorWriter.get_hints
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorWriter.get_hints
-```
-
-````
-
-````{py:method} get_indices_written() -> int
-:canonical: ophyd_async.core._detector.DetectorWriter.get_indices_written
-:abstractmethod:
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorWriter.get_indices_written
-```
-
-````
-
-````{py:method} observe_indices_written(timeout: float) -> ~collections.abc.AsyncGenerator[int, None]
-:canonical: ophyd_async.core._detector.DetectorWriter.observe_indices_written
-:abstractmethod:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorWriter.observe_indices_written
-```
-
-````
-
-````{py:method} collect_stream_docs(name: str, indices_written: int) -> ~collections.abc.AsyncIterator[~bluesky.protocols.StreamAsset]
-:canonical: ophyd_async.core._detector.DetectorWriter.collect_stream_docs
-:abstractmethod:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorWriter.collect_stream_docs
-```
-
-````
-
-````{py:method} close() -> None
-:canonical: ophyd_async.core._detector.DetectorWriter.close
-:abstractmethod:
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._detector.DetectorWriter.close
-```
-
-````
-
-`````
-
-`````{py:class} PathInfo
-:canonical: ophyd_async.core._providers.PathInfo
-
-```{autodoc2-docstring} ophyd_async.core._providers.PathInfo
+```{autodoc2-docstring} ophyd_async.core._path_providers.PathInfo
 ```
 
 ````{py:attribute} directory_path
-:canonical: ophyd_async.core._providers.PathInfo.directory_path
+:canonical: ophyd_async.core._path_providers.PathInfo.directory_path
 :type: ~pathlib.PurePath
 :value: >
    None
 
-```{autodoc2-docstring} ophyd_async.core._providers.PathInfo.directory_path
+```{autodoc2-docstring} ophyd_async.core._path_providers.PathInfo.directory_path
 ```
 
 ````
 
 ````{py:attribute} filename
-:canonical: ophyd_async.core._providers.PathInfo.filename
+:canonical: ophyd_async.core._path_providers.PathInfo.filename
 :type: str
 :value: >
    None
 
-```{autodoc2-docstring} ophyd_async.core._providers.PathInfo.filename
+```{autodoc2-docstring} ophyd_async.core._path_providers.PathInfo.filename
 ```
 
 ````
 
 ````{py:attribute} create_dir_depth
-:canonical: ophyd_async.core._providers.PathInfo.create_dir_depth
+:canonical: ophyd_async.core._path_providers.PathInfo.create_dir_depth
 :type: int
 :value: >
-   0
+   'Field(...)'
 
-```{autodoc2-docstring} ophyd_async.core._providers.PathInfo.create_dir_depth
+```{autodoc2-docstring} ophyd_async.core._path_providers.PathInfo.create_dir_depth
 ```
 
 ````
 
 ````{py:attribute} directory_uri
-:canonical: ophyd_async.core._providers.PathInfo.directory_uri
-:type: str | None
+:canonical: ophyd_async.core._path_providers.PathInfo.directory_uri
+:type: str
 :value: >
-   None
+   'Field(...)'
 
-```{autodoc2-docstring} ophyd_async.core._providers.PathInfo.directory_uri
+```{autodoc2-docstring} ophyd_async.core._path_providers.PathInfo.directory_uri
+```
+
+````
+
+````{py:method} validate_directory_path(directory_path: ~pathlib.PurePath) -> ~pathlib.PurePath
+:canonical: ophyd_async.core._path_providers.PathInfo.validate_directory_path
+:classmethod:
+
+```{autodoc2-docstring} ophyd_async.core._path_providers.PathInfo.validate_directory_path
+```
+
+````
+
+````{py:method} validate_directory_uri(directory_uri: str) -> str
+:canonical: ophyd_async.core._path_providers.PathInfo.validate_directory_uri
+:classmethod:
+
+```{autodoc2-docstring} ophyd_async.core._path_providers.PathInfo.validate_directory_uri
 ```
 
 ````
@@ -2344,252 +3052,346 @@ Bases: {py:obj}`abc.ABC`
 `````
 
 ````{py:class} PathProvider
-:canonical: ophyd_async.core._providers.PathProvider
+:canonical: ophyd_async.core._path_providers.PathProvider
 
 Bases: {py:obj}`typing.Protocol`
 
-```{autodoc2-docstring} ophyd_async.core._providers.PathProvider
+```{autodoc2-docstring} ophyd_async.core._path_providers.PathProvider
 ```
 
 ````
 
-````{py:class} StaticPathProvider(filename_provider: ~ophyd_async.core._providers.FilenameProvider, directory_path: ~pathlib.PurePath, directory_uri: str | None = None, create_dir_depth: int = 0)
-:canonical: ophyd_async.core._providers.StaticPathProvider
+````{py:class} StaticPathProvider(filename_provider: ~ophyd_async.core._path_providers.FilenameProvider, directory_path: ~pathlib.PurePath | str, directory_uri: str | None = None, create_dir_depth: int = 0)
+:canonical: ophyd_async.core._path_providers.StaticPathProvider
 
-Bases: {py:obj}`ophyd_async.core._providers.PathProvider`
+Bases: {py:obj}`ophyd_async.core._path_providers.PathProvider`
 
-```{autodoc2-docstring} ophyd_async.core._providers.StaticPathProvider
+```{autodoc2-docstring} ophyd_async.core._path_providers.StaticPathProvider
 ```
 
 ````
 
-````{py:class} AutoIncrementingPathProvider(filename_provider: ~ophyd_async.core._providers.FilenameProvider, base_directory_path: ~pathlib.PurePath, base_directory_uri: str | None = None, create_dir_depth: int = 0, max_digits: int = 5, starting_value: int = 0, num_calls_per_inc: int = 1, increment: int = 1, inc_delimeter: str = '_', base_name: str | None = None)
-:canonical: ophyd_async.core._providers.AutoIncrementingPathProvider
+````{py:class} AutoIncrementingPathProvider(filename_provider: ~ophyd_async.core._path_providers.FilenameProvider, base_directory_path: ~pathlib.PurePath | str, base_directory_uri: str | None = None, create_dir_depth: int = 0, max_digits: int = 5, starting_value: int = 0, num_calls_per_inc: int = 1, increment: int = 1, inc_delimeter: str = '_', base_name: str | None = None)
+:canonical: ophyd_async.core._path_providers.AutoIncrementingPathProvider
 
-Bases: {py:obj}`ophyd_async.core._providers.PathProvider`
+Bases: {py:obj}`ophyd_async.core._path_providers.PathProvider`
 
-```{autodoc2-docstring} ophyd_async.core._providers.AutoIncrementingPathProvider
+```{autodoc2-docstring} ophyd_async.core._path_providers.AutoIncrementingPathProvider
 ```
 
 ````
 
-````{py:class} YMDPathProvider(filename_provider: ~ophyd_async.core._providers.FilenameProvider, base_directory_path: ~pathlib.PurePath, base_directory_uri: str | None = None, create_dir_depth: int = -3, device_name_as_base_dir: bool = False)
-:canonical: ophyd_async.core._providers.YMDPathProvider
+````{py:class} YMDPathProvider(filename_provider: ~ophyd_async.core._path_providers.FilenameProvider, base_directory_path: ~pathlib.PurePath | str, base_directory_uri: str | None = None, create_dir_depth: int = -3, datakey_name_as_base_dir: bool = False)
+:canonical: ophyd_async.core._path_providers.YMDPathProvider
 
-Bases: {py:obj}`ophyd_async.core._providers.PathProvider`
+Bases: {py:obj}`ophyd_async.core._path_providers.PathProvider`
 
-```{autodoc2-docstring} ophyd_async.core._providers.YMDPathProvider
+```{autodoc2-docstring} ophyd_async.core._path_providers.YMDPathProvider
 ```
 
 ````
 
 ````{py:class} FilenameProvider
-:canonical: ophyd_async.core._providers.FilenameProvider
+:canonical: ophyd_async.core._path_providers.FilenameProvider
 
 Bases: {py:obj}`typing.Protocol`
 
-```{autodoc2-docstring} ophyd_async.core._providers.FilenameProvider
+```{autodoc2-docstring} ophyd_async.core._path_providers.FilenameProvider
 ```
 
 ````
 
 ````{py:class} StaticFilenameProvider(filename: str)
-:canonical: ophyd_async.core._providers.StaticFilenameProvider
+:canonical: ophyd_async.core._path_providers.StaticFilenameProvider
 
-Bases: {py:obj}`ophyd_async.core._providers.FilenameProvider`
+Bases: {py:obj}`ophyd_async.core._path_providers.FilenameProvider`
 
-```{autodoc2-docstring} ophyd_async.core._providers.StaticFilenameProvider
+```{autodoc2-docstring} ophyd_async.core._path_providers.StaticFilenameProvider
 ```
 
 ````
 
 ````{py:class} AutoIncrementFilenameProvider(base_filename: str = '', max_digits: int = 5, starting_value: int = 0, increment: int = 1, inc_delimeter: str = '_')
-:canonical: ophyd_async.core._providers.AutoIncrementFilenameProvider
+:canonical: ophyd_async.core._path_providers.AutoIncrementFilenameProvider
 
-Bases: {py:obj}`ophyd_async.core._providers.FilenameProvider`
+Bases: {py:obj}`ophyd_async.core._path_providers.FilenameProvider`
 
-```{autodoc2-docstring} ophyd_async.core._providers.AutoIncrementFilenameProvider
+```{autodoc2-docstring} ophyd_async.core._path_providers.AutoIncrementFilenameProvider
+```
+
+````
+
+````{py:class} AutoMaxIncrementingPathProvider(base_path_provider: ~ophyd_async.core._path_providers.PathProvider, max_digits: int = 4, starting_value: int = 0, dated: bool = False)
+:canonical: ophyd_async.core._path_providers.AutoMaxIncrementingPathProvider
+
+Bases: {py:obj}`ophyd_async.core._path_providers.PathProvider`
+
+```{autodoc2-docstring} ophyd_async.core._path_providers.AutoMaxIncrementingPathProvider
 ```
 
 ````
 
 ````{py:class} UUIDFilenameProvider(uuid_call_func: ~collections.abc.Callable = uuid.uuid4, uuid_call_args: list | None = None)
-:canonical: ophyd_async.core._providers.UUIDFilenameProvider
+:canonical: ophyd_async.core._path_providers.UUIDFilenameProvider
 
-Bases: {py:obj}`ophyd_async.core._providers.FilenameProvider`
+Bases: {py:obj}`ophyd_async.core._path_providers.FilenameProvider`
 
-```{autodoc2-docstring} ophyd_async.core._providers.UUIDFilenameProvider
+```{autodoc2-docstring} ophyd_async.core._path_providers.UUIDFilenameProvider
 ```
 
 ````
 
-`````{py:class} DatasetDescriber
-:canonical: ophyd_async.core._providers.DatasetDescriber
+`````{py:class} ReadableDataProvider
+:canonical: ophyd_async.core._data_providers.ReadableDataProvider
 
-Bases: {py:obj}`typing.Protocol`
+Bases: {py:obj}`abc.ABC`
 
-```{autodoc2-docstring} ophyd_async.core._providers.DatasetDescriber
+```{autodoc2-docstring} ophyd_async.core._data_providers.ReadableDataProvider
 ```
 
-````{py:method} np_datatype() -> str
-:canonical: ophyd_async.core._providers.DatasetDescriber.np_datatype
+````{py:method} make_datakeys() -> dict[str, ~event_model.DataKey]
+:canonical: ophyd_async.core._data_providers.ReadableDataProvider.make_datakeys
 :abstractmethod:
 :async:
 
-```{autodoc2-docstring} ophyd_async.core._providers.DatasetDescriber.np_datatype
+```{autodoc2-docstring} ophyd_async.core._data_providers.ReadableDataProvider.make_datakeys
 ```
 
 ````
 
-````{py:method} shape() -> tuple[int | None, ...]
-:canonical: ophyd_async.core._providers.DatasetDescriber.shape
+````{py:method} make_readings() -> dict[str, ~bluesky.protocols.Reading]
+:canonical: ophyd_async.core._data_providers.ReadableDataProvider.make_readings
 :abstractmethod:
 :async:
 
-```{autodoc2-docstring} ophyd_async.core._providers.DatasetDescriber.shape
+```{autodoc2-docstring} ophyd_async.core._data_providers.ReadableDataProvider.make_readings
 ```
 
 ````
 
 `````
 
-`````{py:class} HDFDatasetDescription(/, **data: ~typing.Any)
-:canonical: ophyd_async.core._hdf_dataset.HDFDatasetDescription
+`````{py:class} StreamableDataProvider
+:canonical: ophyd_async.core._data_providers.StreamableDataProvider
 
-Bases: {py:obj}`ophyd_async.core._utils.ConfinedModel`
+Bases: {py:obj}`abc.ABC`
 
-```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDatasetDescription
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamableDataProvider
 ```
 
-````{py:attribute} data_key
-:canonical: ophyd_async.core._hdf_dataset.HDFDatasetDescription.data_key
-:type: str
+````{py:attribute} collections_written_signal
+:canonical: ophyd_async.core._data_providers.StreamableDataProvider.collections_written_signal
+:type: ~ophyd_async.core._signal.SignalR[int]
 :value: >
    None
 
-```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDatasetDescription.data_key
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamableDataProvider.collections_written_signal
 ```
 
 ````
 
-````{py:attribute} dataset
-:canonical: ophyd_async.core._hdf_dataset.HDFDatasetDescription.dataset
+````{py:method} make_datakeys(collections_per_event: int) -> dict[str, ~event_model.DataKey]
+:canonical: ophyd_async.core._data_providers.StreamableDataProvider.make_datakeys
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamableDataProvider.make_datakeys
+```
+
+````
+
+````{py:method} make_stream_docs(collections_written: int, collections_per_event: int) -> ~collections.abc.AsyncIterator[~bluesky.protocols.StreamAsset]
+:canonical: ophyd_async.core._data_providers.StreamableDataProvider.make_stream_docs
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamableDataProvider.make_stream_docs
+```
+
+````
+
+`````
+
+`````{py:class} SignalDataProvider
+:canonical: ophyd_async.core._data_providers.SignalDataProvider
+
+Bases: {py:obj}`ophyd_async.core._data_providers.ReadableDataProvider`
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.SignalDataProvider
+```
+
+````{py:attribute} signal
+:canonical: ophyd_async.core._data_providers.SignalDataProvider.signal
+:type: ~ophyd_async.core._signal.SignalR
+:value: >
+   None
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.SignalDataProvider.signal
+```
+
+````
+
+````{py:method} make_datakeys() -> dict[str, ~event_model.DataKey]
+:canonical: ophyd_async.core._data_providers.SignalDataProvider.make_datakeys
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.SignalDataProvider.make_datakeys
+```
+
+````
+
+````{py:method} make_readings() -> dict[str, ~bluesky.protocols.Reading]
+:canonical: ophyd_async.core._data_providers.SignalDataProvider.make_readings
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.SignalDataProvider.make_readings
+```
+
+````
+
+`````
+
+`````{py:class} StreamResourceInfo(/, **data: ~typing.Any)
+:canonical: ophyd_async.core._data_providers.StreamResourceInfo
+
+Bases: {py:obj}`ophyd_async.core._utils.ConfinedModel`
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceInfo
+```
+
+````{py:attribute} data_key
+:canonical: ophyd_async.core._data_providers.StreamResourceInfo.data_key
 :type: str
 :value: >
    None
 
-```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDatasetDescription.dataset
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceInfo.data_key
 ```
 
 ````
 
 ````{py:attribute} shape
-:canonical: ophyd_async.core._hdf_dataset.HDFDatasetDescription.shape
+:canonical: ophyd_async.core._data_providers.StreamResourceInfo.shape
 :type: tuple[int | None, ...]
 :value: >
-   'Field(...)'
+   None
 
-```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDatasetDescription.shape
-```
-
-````
-
-````{py:attribute} dtype_numpy
-:canonical: ophyd_async.core._hdf_dataset.HDFDatasetDescription.dtype_numpy
-:type: str
-:value: <Multiline-String>
-
-```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDatasetDescription.dtype_numpy
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceInfo.shape
 ```
 
 ````
 
 ````{py:attribute} chunk_shape
-:canonical: ophyd_async.core._hdf_dataset.HDFDatasetDescription.chunk_shape
+:canonical: ophyd_async.core._data_providers.StreamResourceInfo.chunk_shape
 :type: tuple[int, ...]
 :value: >
    None
 
-```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDatasetDescription.chunk_shape
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceInfo.chunk_shape
+```
+
+````
+
+````{py:attribute} dtype_numpy
+:canonical: ophyd_async.core._data_providers.StreamResourceInfo.dtype_numpy
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceInfo.dtype_numpy
+```
+
+````
+
+````{py:attribute} parameters
+:canonical: ophyd_async.core._data_providers.StreamResourceInfo.parameters
+:type: dict[str, ~typing.Any]
+:value: >
+   None
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceInfo.parameters
+```
+
+````
+
+````{py:attribute} source
+:canonical: ophyd_async.core._data_providers.StreamResourceInfo.source
+:type: str
+:value: <Multiline-String>
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceInfo.source
 ```
 
 ````
 
 `````
 
-`````{py:class} HDFDocumentComposer(file_uri: str, datasets: list[~ophyd_async.core._hdf_dataset.HDFDatasetDescription])
-:canonical: ophyd_async.core._hdf_dataset.HDFDocumentComposer
+`````{py:class} StreamResourceDataProvider(uri: str, resources: ~collections.abc.Sequence[~ophyd_async.core._data_providers.StreamResourceInfo], mimetype: str, collections_written_signal: ~ophyd_async.core._signal.SignalR[int], flush_signal: ~ophyd_async.core._signal.SignalW[bool] | None = None)
+:canonical: ophyd_async.core._data_providers.StreamResourceDataProvider
 
-```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDocumentComposer
+Bases: {py:obj}`ophyd_async.core._data_providers.StreamableDataProvider`
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceDataProvider
 ```
 
-````{py:method} make_stream_docs(indices_written: int) -> ~collections.abc.Iterator[~bluesky.protocols.StreamAsset]
-:canonical: ophyd_async.core._hdf_dataset.HDFDocumentComposer.make_stream_docs
+````{py:method} make_datakeys(collections_per_event: int) -> dict[str, ~event_model.DataKey]
+:canonical: ophyd_async.core._data_providers.StreamResourceDataProvider.make_datakeys
+:async:
 
-```{autodoc2-docstring} ophyd_async.core._hdf_dataset.HDFDocumentComposer.make_stream_docs
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceDataProvider.make_datakeys
+```
+
+````
+
+````{py:method} make_stream_docs(collections_written: int, collections_per_event: int) -> ~collections.abc.AsyncIterator[~bluesky.protocols.StreamAsset]
+:canonical: ophyd_async.core._data_providers.StreamResourceDataProvider.make_stream_docs
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._data_providers.StreamResourceDataProvider.make_stream_docs
 ```
 
 ````
 
 `````
 
-`````{py:class} StandardFlyer(trigger_logic: ~ophyd_async.core._flyer.FlyerController[~ophyd_async.core._utils.T], name: str = '')
-:canonical: ophyd_async.core._flyer.StandardFlyer
+`````{py:class} StandardFlyable(*args, **kwargs)
+:canonical: ophyd_async.core._flyable.StandardFlyable
 
-Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`bluesky.protocols.Stageable`, {py:obj}`bluesky.protocols.Preparable`, {py:obj}`bluesky.protocols.Flyable`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
+Bases: {py:obj}`ophyd_async.core._standard_base._StandardBase`, {py:obj}`bluesky.protocols.Preparable`, {py:obj}`bluesky.protocols.Flyable`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._flyable.PrepareT`\, {py:obj}`ophyd_async.core._flyable.CtxT`\]
 
-```{autodoc2-docstring} ophyd_async.core._flyer.StandardFlyer
+```{autodoc2-docstring} ophyd_async.core._flyable.StandardFlyable
 ```
 
-````{py:property} trigger_logic
-:canonical: ophyd_async.core._flyer.StandardFlyer.trigger_logic
-:type: ~ophyd_async.core._flyer.FlyerController[~ophyd_async.core._utils.T]
+````{py:method} logic() -> ~ophyd_async.core._flyable.FlyableLogic[~ophyd_async.core._flyable.PrepareT, ~ophyd_async.core._flyable.CtxT]
+:canonical: ophyd_async.core._flyable.StandardFlyable.logic
+:abstractmethod:
 
-```{autodoc2-docstring} ophyd_async.core._flyer.StandardFlyer.trigger_logic
+```{autodoc2-docstring} ophyd_async.core._flyable.StandardFlyable.logic
 ```
 
 ````
 
-````{py:method} stage() -> None
-:canonical: ophyd_async.core._flyer.StandardFlyer.stage
+````{py:method} prepare(value: ~ophyd_async.core._flyable.PrepareT) -> ~collections.abc.AsyncGenerator[~ophyd_async.core._utils.WatcherUpdate, None]
+:canonical: ophyd_async.core._flyable.StandardFlyable.prepare
 :async:
 
-```{autodoc2-docstring} ophyd_async.core._flyer.StandardFlyer.stage
-```
-
-````
-
-````{py:method} unstage() -> None
-:canonical: ophyd_async.core._flyer.StandardFlyer.unstage
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._flyer.StandardFlyer.unstage
-```
-
-````
-
-````{py:method} prepare(value: ~ophyd_async.core._utils.T) -> ~ophyd_async.core._status.AsyncStatus
-:canonical: ophyd_async.core._flyer.StandardFlyer.prepare
-
-```{autodoc2-docstring} ophyd_async.core._flyer.StandardFlyer.prepare
+```{autodoc2-docstring} ophyd_async.core._flyable.StandardFlyable.prepare
 ```
 
 ````
 
 ````{py:method} kickoff() -> None
-:canonical: ophyd_async.core._flyer.StandardFlyer.kickoff
+:canonical: ophyd_async.core._flyable.StandardFlyable.kickoff
 :async:
 
-```{autodoc2-docstring} ophyd_async.core._flyer.StandardFlyer.kickoff
+```{autodoc2-docstring} ophyd_async.core._flyable.StandardFlyable.kickoff
 ```
 
 ````
 
-````{py:method} complete() -> None
-:canonical: ophyd_async.core._flyer.StandardFlyer.complete
-:async:
+````{py:method} complete() -> ~ophyd_async.core._status.WatchableAsyncStatus[~typing.Any]
+:canonical: ophyd_async.core._flyable.StandardFlyable.complete
 
-```{autodoc2-docstring} ophyd_async.core._flyer.StandardFlyer.complete
+```{autodoc2-docstring} ophyd_async.core._flyable.StandardFlyable.complete
 ```
 
 ````
@@ -2597,133 +3399,138 @@ Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`bluesky.protocols.Sta
 `````
 
 `````{py:class} FlyMotorInfo(/, **data: ~typing.Any)
-:canonical: ophyd_async.core._flyer.FlyMotorInfo
+:canonical: ophyd_async.core._flyable.FlyMotorInfo
 
 Bases: {py:obj}`ophyd_async.core._utils.ConfinedModel`
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo
 ```
 
 ````{py:attribute} start_position
-:canonical: ophyd_async.core._flyer.FlyMotorInfo.start_position
+:canonical: ophyd_async.core._flyable.FlyMotorInfo.start_position
 :type: float
 :value: >
    'Field(...)'
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo.start_position
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo.start_position
 ```
 
 ````
 
 ````{py:attribute} end_position
-:canonical: ophyd_async.core._flyer.FlyMotorInfo.end_position
+:canonical: ophyd_async.core._flyable.FlyMotorInfo.end_position
 :type: float
 :value: >
    'Field(...)'
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo.end_position
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo.end_position
 ```
 
 ````
 
 ````{py:attribute} time_for_move
-:canonical: ophyd_async.core._flyer.FlyMotorInfo.time_for_move
+:canonical: ophyd_async.core._flyable.FlyMotorInfo.time_for_move
 :type: float
 :value: >
    'Field(...)'
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo.time_for_move
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo.time_for_move
 ```
 
 ````
 
 ````{py:attribute} timeout
-:canonical: ophyd_async.core._flyer.FlyMotorInfo.timeout
+:canonical: ophyd_async.core._flyable.FlyMotorInfo.timeout
 :type: ~ophyd_async.core._utils.CalculatableTimeout
 :value: >
    'Field(...)'
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo.timeout
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo.timeout
 ```
 
 ````
 
-````{py:property} velocity
-:canonical: ophyd_async.core._flyer.FlyMotorInfo.velocity
+````{py:property} speed
+:canonical: ophyd_async.core._flyable.FlyMotorInfo.speed
 :type: float
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo.velocity
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo.speed
 ```
 
 ````
 
 ````{py:method} ramp_up_start_pos(acceleration_time: float) -> float
-:canonical: ophyd_async.core._flyer.FlyMotorInfo.ramp_up_start_pos
+:canonical: ophyd_async.core._flyable.FlyMotorInfo.ramp_up_start_pos
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo.ramp_up_start_pos
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo.ramp_up_start_pos
 ```
 
 ````
 
 ````{py:method} ramp_down_end_pos(acceleration_time: float) -> float
-:canonical: ophyd_async.core._flyer.FlyMotorInfo.ramp_down_end_pos
+:canonical: ophyd_async.core._flyable.FlyMotorInfo.ramp_down_end_pos
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyMotorInfo.ramp_down_end_pos
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyMotorInfo.ramp_down_end_pos
 ```
 
 ````
 
 `````
 
-`````{py:class} FlyerController
-:canonical: ophyd_async.core._flyer.FlyerController
+`````{py:class} FlyableLogic
+:canonical: ophyd_async.core._flyable.FlyableLogic
 
-Bases: {py:obj}`abc.ABC`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
+Bases: {py:obj}`ophyd_async.core._standard_base.Logic`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._flyable.PrepareT`\, {py:obj}`ophyd_async.core._flyable.CtxT`\]
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyerController
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyableLogic
 ```
 
-````{py:method} prepare(value: ~ophyd_async.core._utils.T) -> ~typing.Any
-:canonical: ophyd_async.core._flyer.FlyerController.prepare
-:abstractmethod:
+````{py:method} ensure_ready() -> None
+:canonical: ophyd_async.core._flyable.FlyableLogic.ensure_ready
 :async:
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyerController.prepare
-```
-
-````
-
-````{py:method} kickoff()
-:canonical: ophyd_async.core._flyer.FlyerController.kickoff
-:abstractmethod:
-:async:
-
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyerController.kickoff
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyableLogic.ensure_ready
 ```
 
 ````
 
-````{py:method} complete()
-:canonical: ophyd_async.core._flyer.FlyerController.complete
+````{py:method} prepare_to_fly(name: str, value: ~ophyd_async.core._flyable.PrepareT, previous_ctx: ~ophyd_async.core._flyable.CtxT | None) -> ~collections.abc.AsyncGenerator[~ophyd_async.core._flyable.CtxT | ~ophyd_async.core._utils.WatcherUpdate, None]
+:canonical: ophyd_async.core._flyable.FlyableLogic.prepare_to_fly
 :abstractmethod:
-:async:
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyerController.complete
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyableLogic.prepare_to_fly
 ```
 
 ````
 
-````{py:method} stop()
-:canonical: ophyd_async.core._flyer.FlyerController.stop
+````{py:method} fly(ctx: ~ophyd_async.core._flyable.CtxT) -> ~collections.abc.AsyncGenerator[~ophyd_async.core._flyable.KICKED_OFF | ~ophyd_async.core._utils.WatcherUpdate, None]
+:canonical: ophyd_async.core._flyable.FlyableLogic.fly
 :abstractmethod:
-:async:
 
-```{autodoc2-docstring} ophyd_async.core._flyer.FlyerController.stop
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyableLogic.fly
+```
+
+````
+
+````{py:method} with_device(name: str = '') -> StandardFlyable[Any, Any]
+:canonical: ophyd_async.core._flyable.FlyableLogic.with_device
+
+```{autodoc2-docstring} ophyd_async.core._flyable.FlyableLogic.with_device
 ```
 
 ````
 
 `````
+
+````{py:data} KICKED_OFF
+:canonical: ophyd_async.core._flyable.KICKED_OFF
+:value: >
+   'Sentinel(...)'
+
+```{autodoc2-docstring} ophyd_async.core._flyable.KICKED_OFF
+```
+
+````
 
 `````{py:class} Settings(device: ~ophyd_async.core._device.DeviceT, settings: ~collections.abc.MutableMapping[~ophyd_async.core._signal.SignalRW, ~typing.Any] | None = None)
 :canonical: ophyd_async.core._settings.Settings
@@ -2745,6 +3552,8 @@ Bases: {py:obj}`collections.abc.MutableMapping`\[{py:obj}`ophyd_async.core._sign
 
 `````{py:class} SettingsProvider
 :canonical: ophyd_async.core._settings.SettingsProvider
+
+Bases: {py:obj}`abc.ABC`
 
 ```{autodoc2-docstring} ophyd_async.core._settings.SettingsProvider
 ```
@@ -2804,6 +3613,16 @@ Bases: {py:obj}`ophyd_async.core._settings.SettingsProvider`
 
 ```{autodoc2-docstring} ophyd_async.core._log.config_ophyd_async_logging
 ```
+````
+
+````{py:data} logger
+:canonical: ophyd_async.core._log.logger
+:value: >
+   'getLogger(...)'
+
+```{autodoc2-docstring} ophyd_async.core._log.logger
+```
+
 ````
 
 ````{py:data} CALCULATE_TIMEOUT
@@ -2912,6 +3731,14 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
 
 ````
 
+````{py:function} cancel_and_wait(*tasks: ~asyncio.Task[~typing.Any]) -> None
+:canonical: ophyd_async.core._utils.cancel_and_wait
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._utils.cancel_and_wait
+```
+````
+
 ````{py:function} error_if_none(value: ~ophyd_async.core._utils.T | None, msg: str) -> ~ophyd_async.core._utils.T
 :canonical: ophyd_async.core._utils.error_if_none
 
@@ -2927,7 +3754,14 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
 ```
 ````
 
-````{py:function} get_dtype(datatype: type) -> ~numpy.dtype
+````{py:function} get_unaliased_origin(tp: ~typing.Any) -> ~typing.Any
+:canonical: ophyd_async.core._utils.get_unaliased_origin
+
+```{autodoc2-docstring} ophyd_async.core._utils.get_unaliased_origin
+```
+````
+
+````{py:function} get_dtype(datatype: ~typing.Any) -> ~numpy.dtype
 :canonical: ophyd_async.core._utils.get_dtype
 
 ```{autodoc2-docstring} ophyd_async.core._utils.get_dtype
@@ -2941,7 +3775,14 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
 ```
 ````
 
-````{py:function} get_unique(values: dict[str, ~ophyd_async.core._utils.T], types: str) -> ~ophyd_async.core._utils.T
+````{py:function} get_ndim(datatype: type) -> int | None
+:canonical: ophyd_async.core._utils.get_ndim
+
+```{autodoc2-docstring} ophyd_async.core._utils.get_ndim
+```
+````
+
+````{py:function} get_unique(values: ~collections.abc.Mapping[str, ~ophyd_async.core._utils.T], types: str) -> ~ophyd_async.core._utils.T
 :canonical: ophyd_async.core._utils.get_unique
 
 ```{autodoc2-docstring} ophyd_async.core._utils.get_unique
@@ -2978,21 +3819,43 @@ Bases: {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.T`\]
 
 ````
 
-````{py:function} derived_signal_r(raw_to_derived: ~collections.abc.Callable[..., ~ophyd_async.core._signal_backend.SignalDatatypeT], derived_units: str | None = None, derived_precision: int | None = None, **raw_devices_and_constants: ~ophyd_async.core._device.Device | ~ophyd_async.core._signal_backend.Primitive) -> ~ophyd_async.core._signal.SignalR[~ophyd_async.core._signal_backend.SignalDatatypeT]
+````{py:function} abstract_cached_property(func: ~collections.abc.Callable[[~typing.Any], ~ophyd_async.core._utils.T]) -> ~functools.cached_property[~ophyd_async.core._utils.T]
+:canonical: ophyd_async.core._utils.abstract_cached_property
+
+```{autodoc2-docstring} ophyd_async.core._utils.abstract_cached_property
+```
+````
+
+````{py:function} non_zero(value)
+:canonical: ophyd_async.core._utils.non_zero
+
+```{autodoc2-docstring} ophyd_async.core._utils.non_zero
+```
+````
+
+````{py:function} simulate_move(old_position: float, new_position: float, velocity: float, acceleration_time: float) -> ~collections.abc.AsyncGenerator[float, None]
+:canonical: ophyd_async.core._utils.simulate_move
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._utils.simulate_move
+```
+````
+
+````{py:function} derived_signal_r(raw_to_derived: ~collections.abc.Callable[..., ~ophyd_async.core._signal_backend.SignalDatatypeT], derived_units: str | None = None, derived_precision: int | None = None, derived_datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT] | None = None, **raw_devices_and_constants: ~ophyd_async.core._device.Device | ~ophyd_async.core._signal_backend.Primitive) -> ~ophyd_async.core._signal.SignalR[~ophyd_async.core._signal_backend.SignalDatatypeT]
 :canonical: ophyd_async.core._derived_signal.derived_signal_r
 
 ```{autodoc2-docstring} ophyd_async.core._derived_signal.derived_signal_r
 ```
 ````
 
-````{py:function} derived_signal_rw(raw_to_derived: ~collections.abc.Callable[..., ~ophyd_async.core._signal_backend.SignalDatatypeT], set_derived: ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeT], ~collections.abc.Awaitable[None]], derived_units: str | None = None, derived_precision: int | None = None, **raw_devices_and_constants: ~ophyd_async.core._device.Device | ~ophyd_async.core._signal_backend.Primitive) -> ~ophyd_async.core._signal.SignalRW[~ophyd_async.core._signal_backend.SignalDatatypeT]
+````{py:function} derived_signal_rw(raw_to_derived: ~collections.abc.Callable[..., ~ophyd_async.core._signal_backend.SignalDatatypeT], set_derived: ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeT], ~collections.abc.Awaitable[None]], derived_units: str | None = None, derived_precision: int | None = None, derived_datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT] | None = None, **raw_devices_and_constants: ~ophyd_async.core._device.Device | ~ophyd_async.core._signal_backend.Primitive) -> ~ophyd_async.core._signal.SignalRW[~ophyd_async.core._signal_backend.SignalDatatypeT]
 :canonical: ophyd_async.core._derived_signal.derived_signal_rw
 
 ```{autodoc2-docstring} ophyd_async.core._derived_signal.derived_signal_rw
 ```
 ````
 
-````{py:function} derived_signal_w(set_derived: ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeT], ~collections.abc.Awaitable[None]], derived_units: str | None = None, derived_precision: int | None = None) -> ~ophyd_async.core._signal.SignalW[~ophyd_async.core._signal_backend.SignalDatatypeT]
+````{py:function} derived_signal_w(set_derived: ~collections.abc.Callable[[~ophyd_async.core._signal_backend.SignalDatatypeT], ~collections.abc.Awaitable[None]], derived_units: str | None = None, derived_precision: int | None = None, derived_datatype: type[~ophyd_async.core._signal_backend.SignalDatatypeT] | None = None) -> ~ophyd_async.core._signal.SignalW[~ophyd_async.core._signal_backend.SignalDatatypeT]
 :canonical: ophyd_async.core._derived_signal.derived_signal_w
 
 ```{autodoc2-docstring} ophyd_async.core._derived_signal.derived_signal_w
@@ -3224,11 +4087,170 @@ Bases: {py:obj}`ophyd_async.core._utils.StrictEnum`
 `````
 
 ````{py:data} TableSubclass
-:canonical: ophyd_async.core._table.TableSubclass
+:canonical: ophyd_async.core._datatypes.TableSubclass
 :value: >
    'TypeVar(...)'
 
-```{autodoc2-docstring} ophyd_async.core._table.TableSubclass
+```{autodoc2-docstring} ophyd_async.core._datatypes.TableSubclass
 ```
 
 ````
+
+`````{py:class} Command(backend: ~ophyd_async.core._command.CommandBackend[~ophyd_async.core._utils.P, ~ophyd_async.core._utils.T], timeout: float | None = DEFAULT_TIMEOUT, name: str = '')
+:canonical: ophyd_async.core._command.Command
+
+Bases: {py:obj}`ophyd_async.core._device.Device`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.P`\, {py:obj}`ophyd_async.core._utils.T`\]
+
+```{autodoc2-docstring} ophyd_async.core._command.Command
+```
+
+````{py:property} signature
+:canonical: ophyd_async.core._command.Command.signature
+:type: ~inspect.Signature | None
+
+```{autodoc2-docstring} ophyd_async.core._command.Command.signature
+```
+
+````
+
+````{py:property} source
+:canonical: ophyd_async.core._command.Command.source
+:type: str
+
+```{autodoc2-docstring} ophyd_async.core._command.Command.source
+```
+
+````
+
+````{py:method} execute(*args: ~ophyd_async.core._utils.P.args, **kwargs: ~ophyd_async.core._utils.P.kwargs) -> ~ophyd_async.core._utils.T
+:canonical: ophyd_async.core._command.Command.execute
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._command.Command.execute
+```
+
+````
+
+`````
+
+`````{py:class} CommandBackend(signature: ~inspect.Signature | None)
+:canonical: ophyd_async.core._command.CommandBackend
+
+Bases: {py:obj}`abc.ABC`, {py:obj}`typing.Generic`\[{py:obj}`ophyd_async.core._utils.P`\, {py:obj}`ophyd_async.core._utils.T`\]
+
+```{autodoc2-docstring} ophyd_async.core._command.CommandBackend
+```
+
+````{py:method} source(name: str) -> str
+:canonical: ophyd_async.core._command.CommandBackend.source
+:abstractmethod:
+
+```{autodoc2-docstring} ophyd_async.core._command.CommandBackend.source
+```
+
+````
+
+````{py:method} connect(timeout: float) -> None
+:canonical: ophyd_async.core._command.CommandBackend.connect
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._command.CommandBackend.connect
+```
+
+````
+
+````{py:method} execute(*args: ~ophyd_async.core._utils.P.args, **kwargs: ~ophyd_async.core._utils.P.kwargs) -> ~ophyd_async.core._utils.T
+:canonical: ophyd_async.core._command.CommandBackend.execute
+:abstractmethod:
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._command.CommandBackend.execute
+```
+
+````
+
+`````
+
+````{py:data} NO_ARG_VOID_SIGNATURE
+:canonical: ophyd_async.core._command.NO_ARG_VOID_SIGNATURE
+:value: >
+   'Signature(...)'
+
+```{autodoc2-docstring} ophyd_async.core._command.NO_ARG_VOID_SIGNATURE
+```
+
+````
+
+`````{py:class} SoftCommandBackend(command_cb: ~collections.abc.Callable[~ophyd_async.core._utils.P, ~ophyd_async.core._utils.T] | ~collections.abc.Callable[~ophyd_async.core._utils.P, ~collections.abc.Awaitable[~ophyd_async.core._utils.T]], sig: ~inspect.Signature)
+:canonical: ophyd_async.core._command.SoftCommandBackend
+
+Bases: {py:obj}`ophyd_async.core._command.CommandBackend`\[{py:obj}`ophyd_async.core._utils.P`\, {py:obj}`ophyd_async.core._utils.T`\]
+
+```{autodoc2-docstring} ophyd_async.core._command.SoftCommandBackend
+```
+
+````{py:attribute} signature
+:canonical: ophyd_async.core._command.SoftCommandBackend.signature
+:type: ~inspect.Signature
+:value: >
+   None
+
+```{autodoc2-docstring} ophyd_async.core._command.SoftCommandBackend.signature
+```
+
+````
+
+````{py:method} source(name: str) -> str
+:canonical: ophyd_async.core._command.SoftCommandBackend.source
+
+```{autodoc2-docstring} ophyd_async.core._command.SoftCommandBackend.source
+```
+
+````
+
+````{py:method} connect(timeout: float) -> None
+:canonical: ophyd_async.core._command.SoftCommandBackend.connect
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._command.SoftCommandBackend.connect
+```
+
+````
+
+````{py:method} execute(*args: ~ophyd_async.core._utils.P.args, **kwargs: ~ophyd_async.core._utils.P.kwargs) -> ~ophyd_async.core._utils.T
+:canonical: ophyd_async.core._command.SoftCommandBackend.execute
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._command.SoftCommandBackend.execute
+```
+
+````
+
+`````
+
+````{py:function} soft_command(command_cb: ~collections.abc.Callable[~ophyd_async.core._utils.P, ~ophyd_async.core._utils.T] | ~collections.abc.Callable[~ophyd_async.core._utils.P, ~collections.abc.Awaitable[~ophyd_async.core._utils.T]], name: str = '', timeout: float | None = DEFAULT_TIMEOUT) -> ~ophyd_async.core._command.Command[~ophyd_async.core._utils.P, ~ophyd_async.core._utils.T]
+:canonical: ophyd_async.core._command.soft_command
+
+```{autodoc2-docstring} ophyd_async.core._command.soft_command
+```
+````
+
+`````{py:class} TriggerableCommand(backend: ~ophyd_async.core._command.CommandBackend[~ophyd_async.core._utils.P, ~ophyd_async.core._utils.T], timeout: float | None = DEFAULT_TIMEOUT, name: str = '')
+:canonical: ophyd_async.core._command.TriggerableCommand
+
+Bases: {py:obj}`ophyd_async.core._command.Command`\[\[\]\, {py:obj}`None`\]
+
+```{autodoc2-docstring} ophyd_async.core._command.TriggerableCommand
+```
+
+````{py:method} trigger(timeout: ~ophyd_async.core._utils.CalculatableTimeout = CALCULATE_TIMEOUT) -> None
+:canonical: ophyd_async.core._command.TriggerableCommand.trigger
+:async:
+
+```{autodoc2-docstring} ophyd_async.core._command.TriggerableCommand.trigger
+```
+
+````
+
+`````
