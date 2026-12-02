@@ -1,11 +1,15 @@
 import asyncio
 import logging
+from collections.abc import MutableMapping, Sequence
+from dataclasses import asdict, dataclass
 
 import numpy as np
+from event_model import DataKey
 
 from ophyd_async.core import (
     DetectorDataLogic,
     PathProvider,
+    SignalR,
     StreamableDataProvider,
     StreamResourceDataProvider,
     StreamResourceInfo,
@@ -16,14 +20,66 @@ from ._block import DataBlock, PandaCaptureMode
 logger = logging.getLogger("ophyd_async")
 
 
+@dataclass(frozen=True)
+class PosOutCapture:
+    """Which motor a captured PandA position output measures, and how.
+
+    Recorded by a fly logic that compares against the position output, and added
+    to the `DataKey` of the dataset that captures it.
+    """
+
+    motor: str
+    """Name of the motor the position output measures"""
+    pos_out: str
+    """PandA position bus field, e.g. `INENC1.VAL`"""
+    scale: float
+    """Motor units per encoder count, the `VAL_SCALE` of the field"""
+    offset: float
+    """Motor position at zero counts, the `VAL_OFFSET` of the field"""
+    units: str = ""
+    """Motor units, the `VAL_UNITS` of the field, blank if unknown"""
+
+
+#: `PosOutCapture`s of the next fly scan, keyed by the dataset that captures them
+PosOutCaptures = MutableMapping[str, PosOutCapture]
+
+
+class _PandaStreamResourceDataProvider(StreamResourceDataProvider):
+    def __init__(
+        self,
+        uri: str,
+        resources: Sequence[StreamResourceInfo],
+        mimetype: str,
+        collections_written_signal: SignalR[int],
+        pos_out_captures: PosOutCaptures,
+    ) -> None:
+        super().__init__(uri, resources, mimetype, collections_written_signal)
+        self.pos_out_captures = pos_out_captures
+
+    async def make_datakeys(self, collections_per_event: int) -> dict[str, DataKey]:
+        describe = await super().make_datakeys(collections_per_event)
+        for dataset_name, datakey in describe.items():
+            if capture := self.pos_out_captures.get(dataset_name):
+                if capture.units:
+                    datakey["units"] = capture.units
+                # DataKey allows extra keys, this one maps the dataset to its motor
+                datakey["motor_pos_out"] = asdict(capture)  # type: ignore
+        return describe
+
+
 class PandaHDFDataLogic(DetectorDataLogic):
     def __init__(
         self,
         path_provider: PathProvider,
         data_block: DataBlock,
+        pos_out_captures: PosOutCaptures | None = None,
     ):
         self.path_provider = path_provider
         self.data_block = data_block
+        # Filled in by a fly logic, read when the DataKeys are made
+        self.pos_out_captures: PosOutCaptures = (
+            {} if pos_out_captures is None else pos_out_captures
+        )
 
     async def prepare_unbounded(self, datakey_name: str) -> StreamableDataProvider:
         # Work out where to write
@@ -70,12 +126,15 @@ class PandaHDFDataLogic(DetectorDataLogic):
             )
             for dataset_name in capture_table.name
         ]
-        return StreamResourceDataProvider(
+        return _PandaStreamResourceDataProvider(
             uri=f"{path_info.directory_uri}{path_info.filename}.h5",
             resources=resources,
             mimetype="application/x-hdf5",
             collections_written_signal=self.data_block.num_captured,
+            pos_out_captures=self.pos_out_captures,
         )
 
     async def stop(self) -> None:
+        # The next run records its own
+        self.pos_out_captures.clear()
         await self.data_block.capture.set(False)

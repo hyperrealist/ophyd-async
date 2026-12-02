@@ -5,14 +5,20 @@ from ophyd_async.fastcs.core import fastcs_connector
 
 from ._acquire_logic import PandaAcquireLogic
 from ._block import CommonPandaBlocks
-from ._data_logic import PandaHDFDataLogic
+from ._data_logic import PandaHDFDataLogic, PosOutCaptures
 from ._trigger_logic import PandaTriggerLogic
 
 MINIMUM_PANDA_IOC = "0.11.4"
 
 
 class HDFPanda(CommonPandaBlocks, StandardDetector):
-    """PandA with common blocks for standard HDF writing."""
+    """PandA with common blocks for standard HDF writing.
+
+    A fly logic that compares against a position output of this PandA records
+    in `pos_out_captures` which motor it measures, keyed by the name of the
+    dataset that captures it. These appear in the `DataKey` of that dataset, and
+    are cleared on `unstage()`.
+    """
 
     def __init__(
         self,
@@ -23,9 +29,11 @@ class HDFPanda(CommonPandaBlocks, StandardDetector):
         error_hint = f"Is PandABlocks-ioc at least version {MINIMUM_PANDA_IOC}?"
         # This has to be first so we make self.pcap
         connector = fastcs_connector(prefix, self, error_hint)
+        # Not a class annotation, the connector would try to fill it as a child
+        self.pos_out_captures: PosOutCaptures = {}
         self.add_detector_logics(
             PandaTriggerLogic(self.pcap),
             PandaAcquireLogic(self.pcap),
-            PandaHDFDataLogic(path_provider, self.data),
+            PandaHDFDataLogic(path_provider, self.data, self.pos_out_captures),
         )
         super().__init__(name=name, connector=connector)

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections.abc import AsyncGenerator
 from dataclasses import dataclass, field
 from typing import cast
@@ -14,6 +15,7 @@ from ophyd_async.core import (
     KICKED_OFF,
     ConfinedModel,
     FlyableLogic,
+    SignalR,
     SignalRW,
     error_if_none,
     wait_for_value,
@@ -29,7 +31,11 @@ from ._block import (
     PcompBlock,
     SeqBlock,
 )
+from ._data_logic import PosOutCapture
+from ._detector import HDFPanda
 from ._table import SeqTable, SeqTrigger
+
+logger = logging.getLogger("ophyd_async")
 
 
 class SeqTableInfo(ConfinedModel):
@@ -78,9 +84,21 @@ class StaticSeqTableFlyableLogic(FlyableLogic[SeqTableInfo]):
 
 @dataclass
 class PosOutScaleOffset:
+    """A PandA position output that measures a motor.
+
+    :param name: the position bus field, e.g. `INENC1.VAL`
+    :param scale: the `VAL_SCALE` of the field
+    :param offset: the `VAL_OFFSET` of the field
+    :param units: the `VAL_UNITS` of the field, if known
+    :param dataset: the `VAL_DATASET` of the field, the name of the dataset that
+        captures it. Without it the motor cannot be recorded against a data key.
+    """
+
     name: str
     scale: SignalRW[float]
     offset: SignalRW[float]
+    units: SignalR[str] | None = None
+    dataset: SignalR[str] | None = None
 
     @classmethod
     def from_inenc(cls, panda: CommonPandaBlocks, number: int) -> PosOutScaleOffset:
@@ -89,19 +107,84 @@ class PosOutScaleOffset:
             name=f"INENC{number}.VAL",
             scale=inenc.val_scale,
             offset=inenc.val_offset,
+            units=inenc.val_units,
+            dataset=inenc.val_dataset,
         )
+
+    async def get_capture(self, motor: Motor) -> tuple[str, PosOutCapture] | None:
+        """Return the dataset that captures this field and what it measures.
+
+        :param motor: the motor this field measures
+        :return: `None` if the dataset is not known or blank
+        """
+        dataset = await self.dataset.get_value() if self.dataset is not None else ""
+        if not dataset:
+            return None
+        scale, offset, units = await asyncio.gather(
+            self.scale.get_value(),
+            self.offset.get_value(),
+            self.units.get_value() if self.units is not None else _blank(),
+        )
+        return dataset, PosOutCapture(
+            motor=motor.name,
+            pos_out=self.name,
+            scale=scale,
+            offset=offset,
+            units=units,
+        )
+
+
+async def _blank() -> str:
+    return ""
 
 
 @dataclass
 class ScanSpecSeqTableFlyableLogic(FlyableLogic[ScanSpecInfo]):
+    """For triggering a PandA `SeqBlock` from a ScanSpec when fly scanning.
+
+    When `seq` belongs to an `HDFPanda`, every entry of `motor_pos_outs` whose
+    dataset is known is recorded in its `HDFPanda.pos_out_captures`, so the
+    `DataKey` of that dataset says which motor it measures, with scale, offset
+    and units.
+
+    :param seq: the sequencer block to drive
+    :param motor_pos_outs: the position output that measures each motor. Only the
+        innermost axis of the scan is compared against.
+    """
+
     seq: SeqBlock
     motor_pos_outs: dict[Motor, PosOutScaleOffset] = field(default_factory=dict)
+
+    async def _record_pos_out_captures(self) -> None:
+        vector = self.seq.parent
+        panda = vector.parent if vector is not None else None
+        if not isinstance(panda, HDFPanda):
+            return
+        captures = await asyncio.gather(
+            *(
+                pos_out.get_capture(motor)
+                for motor, pos_out in self.motor_pos_outs.items()
+            )
+        )
+        panda.pos_out_captures.clear()
+        for (motor, pos_out), capture in zip(
+            self.motor_pos_outs.items(), captures, strict=True
+        ):
+            if capture is None:
+                logger.warning(
+                    f"{pos_out.name} has no dataset name, so cannot record that it "
+                    f"measures {motor.name}"
+                )
+            else:
+                dataset, pos_out_capture = capture
+                panda.pos_out_captures[dataset] = pos_out_capture
 
     async def prepare_to_fly(
         self, name: str, value: ScanSpecInfo, previous_ctx: None
     ) -> AsyncGenerator[None, None]:
         yield None
         await self.seq.enable.set(PandaBitMux.ZERO)
+        await self._record_pos_out_captures()
         slice = Path(value.spec.calculate()).consume()
         slice_duration = error_if_none(slice.duration, "Slice must have duration")
 

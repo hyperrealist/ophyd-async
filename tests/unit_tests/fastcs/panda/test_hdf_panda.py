@@ -1,12 +1,19 @@
 from __future__ import annotations
 
+import asyncio
 import logging
+from collections import defaultdict
 from unittest.mock import ANY, call
 
+import bluesky.plan_stubs as bps
+import bluesky.preprocessors as bpp
 import pytest
+from scanspec.core import Path
+from scanspec.specs import Fly, Line
 
 from ophyd_async.core import (
     DetectorTrigger,
+    DeviceVector,
     StaticFilenameProvider,
     StaticPathProvider,
     TriggerInfo,
@@ -14,11 +21,17 @@ from ophyd_async.core import (
     init_devices,
     set_mock_value,
 )
+from ophyd_async.epics.motor import Motor
 from ophyd_async.fastcs.panda import (
     DatasetTable,
     HDFPanda,
+    InencBlock,
+    PandaBitMux,
     PandaCaptureMode,
     PandaHdf5DatasetType,
+    PosOutScaleOffset,
+    ScanSpecInfo,
+    ScanSpecSeqTableFlyableLogic,
 )
 from ophyd_async.testing import (
     assert_configuration,
@@ -346,3 +359,162 @@ async def test_deadtime(hdf_panda: HDFPanda):
     supported_triggers, deadtime = await hdf_panda.get_trigger_deadtime()
     assert deadtime == 8e-9
     assert supported_triggers == {DetectorTrigger.EXTERNAL_LEVEL}
+
+
+class _HDFPandaWithInenc(HDFPanda):
+    inenc: DeviceVector[InencBlock]
+
+
+@pytest.fixture
+async def fly_panda(tmp_path) -> _HDFPandaWithInenc:
+    path_provider = StaticPathProvider(StaticFilenameProvider("test-panda"), tmp_path)
+    async with init_devices(mock=True):
+        panda = _HDFPandaWithInenc("HDFPANDA:", path_provider=path_provider)
+    set_mock_value(panda.data.directory_exists, True)
+    set_mock_value(
+        panda.data.datasets,
+        DatasetTable(
+            name=["SampleX", "SampleY"],
+            dtype=[PandaHdf5DatasetType.FLOAT_64, PandaHdf5DatasetType.FLOAT_64],
+        ),
+    )
+    for number, (scale, offset, dataset) in {
+        1: (0.02, 0.5, "SampleX"),
+        2: (0.2, -1.0, "SampleY"),
+    }.items():
+        inenc = panda.inenc[number]
+        set_mock_value(inenc.val_scale, scale)
+        set_mock_value(inenc.val_offset, offset)
+        set_mock_value(not_none(inenc.val_units), "mm")
+        set_mock_value(not_none(inenc.val_dataset), dataset)
+    callback_on_mock_put(
+        panda.pcap.arm, lambda v, wait=True: set_mock_value(panda.pcap.active, v)
+    )
+    return panda
+
+
+def not_none(signal):
+    assert signal is not None
+    return signal
+
+
+@pytest.fixture
+async def xy_motors():
+    async with init_devices(mock=True):
+        x = Motor("BLxxI-MO-STAGE-01:X", name="sample_stage-x")
+        y = Motor("BLxxI-MO-STAGE-01:Y", name="sample_stage-y")
+    return x, y
+
+
+def _serialized_axes(serialized):
+    if isinstance(serialized, dict):
+        if "axis" in serialized:
+            yield serialized["axis"]
+        for value in serialized.values():
+            yield from _serialized_axes(value)
+
+
+def _fly_with_seq_table(panda: _HDFPandaWithInenc, logic, info: ScanSpecInfo):
+    flyer = logic.with_device("seq_flyer")
+    seq = panda.seq[1]
+    num_points = len(Path(info.spec.calculate()).consume())
+
+    def run_seq(value, wait=True):
+        # The sequencer runs, the PandA captures every point, and it stops
+        if value == PandaBitMux.ONE:
+            set_mock_value(seq.active, True)
+            loop = asyncio.get_running_loop()
+            loop.call_later(0.01, set_mock_value, panda.data.num_captured, num_points)
+            loop.call_later(0.02, set_mock_value, seq.active, False)
+
+    callback_on_mock_put(seq.enable, run_seq)
+
+    @bpp.stage_decorator([panda, flyer])
+    @bpp.run_decorator()
+    def fly():
+        yield from bps.prepare(flyer, info, wait=True)
+        yield from bps.prepare(
+            panda,
+            TriggerInfo(
+                number_of_events=num_points, trigger=DetectorTrigger.EXTERNAL_LEVEL
+            ),
+            wait=True,
+        )
+        yield from bps.declare_stream(panda, name="primary", collect=True)
+        yield from bps.kickoff_all(panda, flyer, wait=True)
+        yield from bps.collect_while_completing(
+            flyers=[panda, flyer], dets=[panda], flush_period=0.01
+        )
+
+    return fly()
+
+
+async def test_fly_scan_records_motor_pos_outs_in_panda_data_keys(
+    RE, fly_panda: _HDFPandaWithInenc, xy_motors
+):
+    x, y = xy_motors
+    spec = Fly(1.0 @ (Line(y, 1, 2, 3) * ~Line(x, 1, 5, 5)))
+    logic = ScanSpecSeqTableFlyableLogic(
+        fly_panda.seq[1],
+        {
+            x: PosOutScaleOffset.from_inenc(fly_panda, 1),
+            y: PosOutScaleOffset.from_inenc(fly_panda, 2),
+        },
+    )
+    docs = defaultdict(list)
+    RE(
+        _fly_with_seq_table(fly_panda, logic, ScanSpecInfo(spec=spec, deadtime=0.1)),
+        lambda name, doc: docs[name].append(doc),
+    )
+    [descriptor] = docs["descriptor"]
+    data_keys = descriptor["data_keys"]
+    # Each scanned motor maps to the data key that captures its position, with
+    # the scale and offset that convert its counts to motor units
+    assert data_keys["SampleX"]["units"] == "mm"
+    assert data_keys["SampleX"]["motor_pos_out"] == {
+        "motor": "sample_stage-x",
+        "pos_out": "INENC1.VAL",
+        "scale": 0.02,
+        "offset": 0.5,
+        "units": "mm",
+    }
+    assert data_keys["SampleY"]["motor_pos_out"] == {
+        "motor": "sample_stage-y",
+        "pos_out": "INENC2.VAL",
+        "scale": 0.2,
+        "offset": -1.0,
+        "units": "mm",
+    }
+    # The recorded motors are the axes of the serialized spec
+    assert set(_serialized_axes(spec.serialize())) == {
+        "sample_stage-x",
+        "sample_stage-y",
+    }
+    assert [d["data_key"] for d in docs["stream_resource"]] == ["SampleX", "SampleY"]
+    # The trigger is compared against the fast axis as before
+    assert await fly_panda.seq[1].posa.get_value() == "INENC1.VAL"
+    # Unstaging forgets them, so the next run records its own
+    assert fly_panda.pos_out_captures == {}
+
+
+async def test_fly_scan_without_dataset_name_does_not_record_motor(
+    RE, fly_panda: _HDFPandaWithInenc, xy_motors, caplog
+):
+    x, _ = xy_motors
+    set_mock_value(not_none(fly_panda.inenc[1].val_dataset), "")
+    logic = ScanSpecSeqTableFlyableLogic(
+        fly_panda.seq[1], {x: PosOutScaleOffset.from_inenc(fly_panda, 1)}
+    )
+    spec = Fly(1.0 @ Line(x, 1, 5, 5))
+    docs = defaultdict(list)
+    with caplog.at_level(logging.WARNING):
+        RE(
+            _fly_with_seq_table(
+                fly_panda, logic, ScanSpecInfo(spec=spec, deadtime=0.1)
+            ),
+            lambda name, doc: docs[name].append(doc),
+        )
+    assert "INENC1.VAL has no dataset name" in caplog.text
+    [descriptor] = docs["descriptor"]
+    assert "motor_pos_out" not in descriptor["data_keys"]["SampleX"]
+    assert "units" not in descriptor["data_keys"]["SampleX"]

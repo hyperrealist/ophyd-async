@@ -135,6 +135,8 @@ class InencBlock(Device):
 
     val_scale: SignalRW[float]
     val_offset: SignalRW[float]
+    val_units: SignalRW[str] | None
+    val_dataset: SignalRW[str] | None
 
 
 class CommonPandaBlocks(Device):

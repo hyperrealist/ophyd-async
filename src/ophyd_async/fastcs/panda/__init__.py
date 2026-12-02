@@ -12,6 +12,7 @@ from ._block import (
     PulseBlock,
     SeqBlock,
 )
+from ._data_logic import PosOutCapture
 from ._detector import HDFPanda
 from ._fly_logic import (
     PcompInfo,
@@ -55,5 +56,6 @@ __all__ = [
     "ScanSpecInfo",
     "ScanSpecSeqTableFlyableLogic",
     "PosOutScaleOffset",
+    "PosOutCapture",
     "apply_panda_settings",
 ]
